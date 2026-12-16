@@ -779,3 +779,6 @@ a.card p {
   line-height: 1.6;
   white-space: nowrap;
 }
+
+/* Documentation figures and image galleries */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}.shot{margin:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.shot img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:7px;background:#10070a}.shot figcaption{font-size:13px;color:var(--mut);padding:8px 2px 2px}.shot strong{display:block;color:var(--tx);font-size:14px}.notice{border-left:3px solid var(--ac);padding:12px 16px;background:color-mix(in srgb,var(--ac) 8%,var(--card));border-radius:0 8px 8px 0;margin:18px 0}.pill{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--mut)}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--card)}

@@ -2,19 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ROMs and launcher · GallaOS Docs</title><meta name="description" content="ROMs and launcher for GallaOS on the Anbernic RG Rotate.">
 <link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("gallaos-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head>
-<body><nav class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><a class="brand" href="../index.html"><b>GALLA<i>OS</i></b></a><span class="crumb"><a href="index.html">Docs</a></span><a class="lk" href="../index.html#download">Download</a><button id="th" aria-label="Toggle theme">◐</button></nav><div id="bd"></div><div class="wrap"><aside id="sb" aria-label="Documentation"><h4>GallaOS</h4>
-<a href="index.html">Documentation home</a>
-<h4>Start here</h4>
-<a href="overview.html">Overview and features</a>
-<a href="getting-started.html">Build, install and update</a>
-<h4>Using GallaOS</h4>
-<a href="roms-and-launcher.html">ROMs and launcher</a>
-<a href="emulation.html">Emulators, cores and BIOS</a>
-<a href="customization-and-connectivity.html">Customization and connectivity</a>
-<h4>Project</h4><a href="changelog.html">Changelog</a>
-<h4>Technical</h4>
-<a href="system-architecture.html">Boot and runtime architecture</a>
-<a href="troubleshooting-and-development.html">Troubleshooting and development</a></aside><main><article><h1>ROMs and launcher</h1>
+<body><nav class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><a class="brand" href="../index.html"><b>GALLA<i>OS</i></b></a><span class="crumb"><a href="index.html">Docs</a></span><a class="lk" href="../index.html#download">Download</a><button id="th" aria-label="Toggle theme">◐</button></nav><div id="bd"></div><div class="wrap"><aside id="sb" aria-label="Documentation"><h4>GallaOS manual</h4><a href="index.html" class="home">Documentation home</a>
+<h4>Start here</h4><a href="overview.html">Overview</a><a href="getting-started.html">Build, install &amp; update</a><a href="partition-layout.html">SD-card layout</a>
+<h4>Everyday use</h4><a href="roms-and-launcher.html" class="on">ROMs &amp; launcher</a><a href="emulation.html">Systems, cores &amp; BIOS</a><a href="input-and-controls.html">Controls &amp; input mapping</a><a href="customization-and-connectivity.html">Settings &amp; customization</a><a href="updates.html">Updating GallaOS</a><a href="troubleshooting-and-development.html">Troubleshooting &amp; logs</a>
+<h4>Project components</h4><a href="xenon.html">Xenon launcher</a><a href="gallium.html">Gallium core loader</a><a href="radon.html">Radon shaders</a><a href="argon.html">Argon applications</a><a href="system-architecture.html">System architecture</a>
+<h4>Reference</h4><a href="bios.html">BIOS reference</a><a href="systems.html">Supported systems</a><a href="core-installer.html">Core installer</a><a href="shader-guide.html">Shader guide</a><a href="testing-and-screenshots.html">Screenshots &amp; tests</a><a href="faq.html">FAQ</a><a href="changelog.html">Changelog</a></aside><main><article><h1>ROMs and launcher</h1>
 <h2>ROMs</h2>
 <p>Copy games to <code>ROMS:/roms/</code> from a PC. Put them in the root, in a folder, or in folders inside folders; every level is scanned.</p>
 <ul>
@@ -71,10 +63,10 @@
 <li><strong>Connectivity:</strong> Wi-Fi network controls; see <a href="customization-and-connectivity.html#wi-fi">Wi-Fi</a>.</li>
 <li><strong>Bluetooth:</strong> enable/disable Bluetooth, view paired devices, connect/disconnect, forget devices, and scan/pair new devices.</li>
 <li><strong>Scraper:</strong> source (SteamGridDB, Libretro or LaunchBox), SteamGridDB API key, which systems to scrape and a Start scraping button that downloads cover art into <code>ROMS:/artwork/</code>; see <a href="customization-and-connectivity.html#scraper-artwork">Scraper</a>.</li>
-<li><strong>Emulators:</strong> one row per system with the core it runs; see <a href="emulation.html#core-settings">Core settings</a>.</li>
+<li><strong>Emulators:</strong> one row per system with the core it runs; see <a href="core-installer.html">Core settings</a>.</li>
 <li><strong>Power:</strong> <strong>Power button</strong>, Sleep (default) or Off; <strong>Auto-sleep after idle</strong>, Never (default) or 1 / 2 / 5 / 10 / 15 / 30 minutes; see <a href="customization-and-connectivity.html#sleep-power-button">Sleep</a>.</li>
 <li><strong>Storage, Backup:</strong> these sections are present in the frontend navigation; their actual actions depend on the GallaOS system-side implementation.</li>
-<li><strong>Check for updates:</strong> see <a href="getting-started.html#updating">Updating</a>.</li>
+<li><strong>Check for updates:</strong> see <a href="updates.html">Updating</a>.</li>
 </ul>
 <p>Optional cover art: put it in <code>ROMS:/artwork/</code> using the same path as the ROM, with <code>.png</code> (or <code>.jpg</code>/<code>.jpeg</code>) added after the full ROM file name, extension included. The Customisation &gt; Artwork setting switches between Pixelated (scaled to the launcher's logical canvas) and Full resolution presentation. For example <code>ROMS:/roms/gb/gigidy/mario.gb</code> gets <code>ROMS:/artwork/gb/gigidy/mario.gb.png</code>. Because the ROM's own extension is kept, <code>mario.gb</code>, <code>mario.nes</code> and <code>mario.sfc</code> in the same folder can each have their own art. It is shown beside the selected game. The older flat <code>ROMS:/galla/covers/&lt;rom file name without extension&gt;.png</code> still works as a fallback; games without art get a generated card. Favourites, history, play counts, settings and overrides live in <code>ROMS:/galla/</code>.</p>
 <p>Font and icon art are maintained in the separate frontend repository. Edit <code>tools/gen-pixel-assets.py</code> there and run it to regenerate <code>src/xenon-pixel.h</code>.</p>

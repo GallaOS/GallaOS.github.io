@@ -1,1 +1,22 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0; url=roms-and-launcher.html"><title>GallaOS documentation</title><link rel="canonical" href="roms-and-launcher.html"></head><body><p>This page has moved to <a href="roms-and-launcher.html">Roms And Launcher</a>.</p></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Adding games and managing ROMs · GallaOS Docs</title><meta name="description" content="GallaOS accepts ROM files anywhere beneath the ROMS partition’s roms directory; the launcher discovers content recursively."><link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("gallaos-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head><body><nav class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><a class="brand" href="../index.html"><b>GALLA<i>OS</i></b></a><span class="crumb"><a href="index.html">Docs</a> / Adding games and managing ROMs</span><a class="lk" href="../index.html#download">Download</a><button id="th" aria-label="Toggle theme">◐</button></nav><div id="bd"></div><div class="wrap"><aside id="sb" aria-label="Documentation"><h4>GallaOS manual</h4><a href="index.html" class="home">Documentation home</a>
+<h4>Start here</h4><a href="overview.html">Overview</a><a href="getting-started.html">Build, install &amp; update</a><a href="partition-layout.html">SD-card layout</a>
+<h4>Everyday use</h4><a href="roms-and-launcher.html">ROMs &amp; launcher</a><a href="emulation.html">Systems, cores &amp; BIOS</a><a href="input-and-controls.html">Controls &amp; input mapping</a><a href="customization-and-connectivity.html">Settings &amp; customization</a><a href="updates.html">Updating GallaOS</a><a href="troubleshooting-and-development.html">Troubleshooting &amp; logs</a>
+<h4>Project components</h4><a href="xenon.html">Xenon launcher</a><a href="gallium.html">Gallium core loader</a><a href="radon.html">Radon shaders</a><a href="argon.html">Argon applications</a><a href="system-architecture.html">System architecture</a>
+<h4>Reference</h4><a href="bios.html">BIOS reference</a><a href="systems.html">Supported systems</a><a href="core-installer.html">Core installer</a><a href="shader-guide.html">Shader guide</a><a href="testing-and-screenshots.html">Screenshots &amp; tests</a><a href="faq.html">FAQ</a><a href="changelog.html">Changelog</a></aside><main><article><h1>Adding games and managing ROMs</h1><p class="lead">GallaOS accepts ROM files anywhere beneath the ROMS partition’s roms directory; the launcher discovers content recursively.</p>
+<h2>Copy games</h2><ol><li>Power off the device and connect the SD card to a computer, or use a supported network transfer method.</li><li>Open the <code>ROMS</code> partition.</li><li>Copy game files into <code>roms/</code>. You can use your own folder structure and nest directories as deeply as needed.</li><li>Safely eject the card and return it to the device.</li><li>Open the game browser and select the discovered system or content.</li></ol>
+<h2>Folder structure</h2><pre><code>ROMS:/
+  roms/
+    handhelds/
+      game-boy/
+        Example.gb
+      game-boy-advance/
+        Example.gba
+    consoles/
+      snes/
+        Example.sfc
+  bios/
+  galla/
+  update/</code></pre><p>The example folders are illustrative only. GallaOS does not require fixed per-system folder names; it uses the configured extensions and system map to identify content.</p>
+<h2>Supported formats</h2><p>File extensions are defined by the core map. Disc systems may accept cue/chd/iso/m3u or other formats depending on the core; cartridge systems generally use their native extensions. Check <a href="systems.html">Supported systems</a> for the current mapping and avoid renaming disc-image companion files independently.</p>
+<h2>Legal note</h2><p>GallaOS does not include commercial game ROMs. Only copy content you are legally entitled to use.</p>
+</article></main></div><footer class="sf"><div class="sfi"><div class="sfb"><b>GALLA<i>OS</i></b><p>Buildroot-based Linux emulation firmware for the Anbernic RG Rotate.</p></div><div class="sfl"><a href="index.html">Docs</a><a href="../index.html#download">Download</a><a href="https://github.com/GallaOS/GallaOS">GitHub</a><a href="https://discord.gg/PmQeRvpGa">Discord</a></div><p class="sfn">GallaOS does not provide game ROMs or copyrighted BIOS files.</p></div></footer><script src="docs.js"></script></body></html>

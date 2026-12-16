@@ -9,6 +9,7 @@
     <title>GallaOS — Linux for the RG Rotate</title>
     <meta name="description" content="GallaOS is a minimal Buildroot-based Linux emulation distribution for the Anbernic RG Rotate." />
     <script>
+      document.documentElement.classList.add("has-js");
       try {
         var t = localStorage.getItem("gallaos-theme");
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
@@ -408,14 +409,15 @@
         border-radius: 0 8px 8px 0;
         color: var(--mut);
       }
-      .rv {
+      /* Keep all content visible if JavaScript or IntersectionObserver is unavailable. */
+      .has-js .rv {
         opacity: 0;
         transform: translateY(20px);
         transition:
           opacity 0.6s,
           transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
       }
-      .rv.in {
+      .has-js .rv.in {
         opacity: 1;
         transform: none;
       }
@@ -668,7 +670,6 @@
     <main>
       <section class="hero">
         <h1>GallaOS</h1>
-        <img class="hero-device" src="assets/device.png" alt="GallaOS running on a retro handheld" width="772" height="388"/>
         <p class="tag">A community-built, Buildroot-based Linux emulation firmware for the Anbernic RG Rotate — designed around a fast pixel-art frontend, flexible emulation, and an SD-card workflow you can customise.</p>
         <p class="rv">Linux-based · Buildroot · RetroArch + Gallium · Controller-first · Open source</p>
         <a class="btn p" href="#download">Download</a><a class="btn" href="docs/index.html">Read the docs</a>
@@ -752,7 +753,7 @@
       <h2 id="download" class="rv"><span>#</span>Download</h2>
       <p class="rv">GallaOS currently targets the <strong>Anbernic RG Rotate</strong> (Unisoc UMS512 / T618). Do not flash these images to other handhelds. Read the boot requirements and installation guide before writing an SD card.</p>
       <div class="grid dev rv">
-        <div class="card"><div class="im"><img src="assets/device.png" alt="Anbernic RG Rotate" loading="lazy"/></div><h3>Anbernic RG Rotate</h3><p>Unisoc UMS512 / T618 · <code>ums512-rg-rotate.dtb</code></p><a class="btn p" href="https://github.com/GallaOS/GallaOS/releases/latest">Latest releases</a><a class="btn" href="docs/getting-started.html">Install guide</a></div>
+        <div class="card"><h3>Anbernic RG Rotate</h3><p>Unisoc UMS512 / T618 · <code>ums512-rg-rotate.dtb</code></p><a class="btn p" href="https://github.com/GallaOS/GallaOS/releases/latest">Latest releases</a><a class="btn" href="docs/getting-started.html">Install guide</a></div>
       </div>
       <blockquote class="rv">Important: booting from SD requires a compatible custom SPL on the device's eMMC and a correctly populated U-Boot partition on the card. The GALLA boot partition must remain partition 2. Review the <a href="docs/getting-started.html">full boot guide</a> before proceeding.</blockquote>
       <h2 id="changelog" class="rv"><span>#</span>Development and changelog</h2>
@@ -779,8 +780,15 @@
       menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>toggle(false)));
       document.getElementById("th").onclick=e=>{e.preventDefault();let r=document.documentElement,c=r.dataset.theme||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),n=c==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("gallaos-theme",n)}catch(_){}};
       addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)});
-      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("seen")}),{threshold:.08});
-      document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+      const revealItems=document.querySelectorAll(".rv");
+      if ("IntersectionObserver" in window) {
+        const io=new IntersectionObserver(es=>es.forEach(e=>{
+          if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
+        }),{threshold:.08});
+        revealItems.forEach(e=>io.observe(e));
+      } else {
+        revealItems.forEach(e=>e.classList.add("in"));
+      }
       addEventListener("scroll",()=>{let h=document.documentElement;document.getElementById("pg").style.transform="scaleX("+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+")"});
     </script>
   </body>

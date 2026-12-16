@@ -6,11 +6,11 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>RG OS</title>
-    <meta name="description" content="RG OS is an open source Linux emulation distribution for retro handhelds built on Buildroot using the Knulli Linux kernel and Device Trees and developed by a small community of enthusiasts. Our goal is to produce an operating system that has the features and capabilities that we need, and to have fun as we develop it." />
+    <title>GallaOS — Linux for the RG Rotate</title>
+    <meta name="description" content="GallaOS is a minimal Buildroot-based Linux emulation distribution for the Anbernic RG Rotate." />
     <script>
       try {
-        var t = localStorage.getItem("rgos-theme");
+        var t = localStorage.getItem("gallaos-theme");
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
@@ -659,345 +659,58 @@
   </head>
   <body>
     <div id="pg"></div>
-    <nav>
-      <button id="mb" aria-label="Open menu" aria-expanded="false">☰</button
-      ><b>RG <i>OS</i></b>
-    </nav>
+    <nav><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><b>GALLA<i>OS</i></b></nav>
     <div id="bd"></div>
     <aside id="dr" aria-hidden="true">
-      <div class="dh">
-        <b>RG <i>OS</i></b
-        ><button id="mc" aria-label="Close menu">✕</button>
-      </div>
-      <a href="#features">Features</a><a href="#download">Download</a
-      ><a href="#community">Community</a><a href="#credits">Credits</a
-      ><a href="docs/index.html">Docs</a><a href="#" id="th">Toggle theme</a>
+      <div class="dh"><b>GALLA<i>OS</i></b><button id="mc" aria-label="Close menu">✕</button></div>
+      <a href="#features">Features</a><a href="#download">Download</a><a href="#community">Community</a><a href="#credits">Credits</a><a href="docs/index.html">Documentation</a><a href="#" id="th">Toggle theme</a>
     </aside>
     <main>
       <section class="hero">
-        <h1>RG OS</h1>
-        <img
-          class="hero-device"
-          src="assets/device.png"
-          alt="RG OS launcher running on a retro handheld"
-          width="772"
-          height="388"
-        />
-        <p class="tag">
-          An open source Linux emulation distribution for retro handhelds, built
-          on Buildroot using the Knulli Linux kernel and Device Trees.
-        </p>
-        <a class="btn p" href="#download">Download</a
-        ><a class="btn" href="#features">Features</a>
+        <h1>GallaOS</h1>
+        <img class="hero-device" src="assets/device.png" alt="GallaOS running on a retro handheld" width="772" height="388"/>
+        <p class="tag">A minimal, customisable Linux emulation system for the Anbernic RG Rotate.</p>
+        <a class="btn p" href="#download">Download</a><a class="btn" href="docs/index.html">Read the docs</a>
       </section>
-
-      <h2 id="features" class="rv"><span>#</span>Features</h2>
+      <h2 id="features" class="rv"><span>#</span>Built for the RG Rotate</h2>
       <div class="grid">
-        <div class="card rv">
-          <h3>Simple launcher</h3>
-          <p>
-            Games, Favorites, History, Settings, Restart and Power off, with a
-            clock and battery indicator. Pick a color scheme and arrange the
-            home buttons your way.
-          </p>
-        </div>
-        <div class="card rv">
-          <h3>27 systems</h3>
-          <p>
-            NES, SNES, Genesis, Game Boy and GBA, Atari, Neo Geo, PC Engine,
-            WonderSwan, PlayStation, PICO-8 and arcade through Capcom CPS,
-            FinalBurn Neo and two MAME cores.
-          </p>
-        </div>
-        <div class="card rv">
-          <h3>Your own cover art</h3>
-          <p>
-            Drop PNG, JPG, BMP, GIF or TGA images of any size into a folder
-            and they show beside your game list.
-          </p>
-        </div>
-        <div class="card rv">
-          <h3>In-game menu</h3>
-          <p>
-            Tap Menu to resume, restart or quit. Select + Start returns to the
-            launcher, and the power button sleeps and wakes the device.
-          </p>
-        </div>
-        <div class="card rv">
-          <h3>Favorites and history</h3>
-          <p>
-            Press X on any game to star it. History remembers your last 30
-            games.
-          </p>
-        </div>
-        <div class="card rv">
-          <h3>Three devices</h3>
-          <p>
-            Anbernic RG34XX-SP, RG35XX H and TrimUI Smart Pro, each with its own
-            image.
-          </p>
-        </div>
-        <div class="card rv">
-          <h3>SHARE partition</h3>
-          <p>
-            An exFAT partition holds your ROMs, saves and BIOS files, and
-            normally survives re-flashing.
-          </p>
-        </div>
+        <div class="card rv"><h3>Pixel-art launcher</h3><p>Browse games, favourites and history, view play-time statistics, manage artwork and configure the system from a controller-friendly interface.</p></div>
+        <div class="card rv"><h3>Broad emulation library</h3><p>RetroArch with a collection of libretro cores, plus the lightweight Gallium loader for compatible software-rendered cores.</p></div>
+        <div class="card rv"><h3>Custom shaders</h3><p>Choose built-in display effects or add GLSL shaders to the SD card. The launcher discovers compatible shaders automatically.</p></div>
+        <div class="card rv"><h3>Controller-first menus</h3><p>In-game pause menu, per-game and per-folder options, on-screen keyboard, input configuration and Bluetooth gamepad support.</p></div>
+        <div class="card rv"><h3>Wi-Fi and Bluetooth</h3><p>Connect to wireless networks, pair supported accessories, use SSH and install alternative emulator cores over the network.</p></div>
+        <div class="card rv"><h3>Safe updates</h3><p>Check GitHub releases from the device or apply an update archive from the ROMS partition. Your games and saves are kept separate from the OS.</p></div>
+        <div class="card rv"><h3>Open and hackable</h3><p>Build locally with the included Buildroot workflow, customise configuration files and explore the separate launcher, shader and app repositories.</p></div>
       </div>
-
       <h2 id="download" class="rv"><span>#</span>Download</h2>
-      <p class="rv">
-        Download the image for your exact device, write it to a microSD card
-        with any image flashing tool, insert it into your handheld and power
-        on. First boot creates the SHARE partition for your games.
-      </p>
-      <div class="grid dev rv" id="dv"></div>
-      <details class="rv">
-        <summary>Compare in a table</summary>
-        <table>
-          <tr>
-            <th>Device</th>
-            <th>Build id</th>
-            <th>SoC</th>
-            <th>Knulli boot source</th>
-            <th>Input</th>
-          </tr>
-          <tr>
-            <td><a href="docs/rg34xxsp.html">Anbernic RG34XX-SP</a></td>
-            <td><code>anbernic-rg34xx-sp</code></td>
-            <td>Allwinner H700</td>
-            <td><code>h700 / rg34xx-sp</code></td>
-            <td>evdev gamepad + lid switch</td>
-          </tr>
-          <tr>
-            <td><a href="docs/rg35xxh.html">Anbernic RG35XX H</a></td>
-            <td><code>anbernic-rg35xx-h</code></td>
-            <td>Allwinner H700</td>
-            <td><code>h700 / rg35xx-h</code></td>
-            <td>evdev gamepad</td>
-          </tr>
-          <tr>
-            <td><a href="docs/trimui-smart-pro.html">TrimUI Smart Pro</a></td>
-            <td><code>trimui-smart-pro</code></td>
-            <td>Allwinner A133 (TG5040)</td>
-            <td><code>a133 / trimui-smart-pro</code></td>
-            <td>Serial pad MCUs</td>
-          </tr>
-        </table>
-      </details>
-      <blockquote class="rv">
-        Always download RG OS from the official GitHub releases page. Use only the image built for your device: writing an image erases the card.
-      </blockquote>
-      <p class="rv">
-        Each release has one image per device, named
-        <code>RGOS-&lt;device&gt;-YYYYMMDD.img.gz</code>, plus a
-        <code>SHA256SUMS</code> file. Decompress the image, write it to a card
-        and boot. The RG35XX H target is an early integration that still needs
-        validation on a real unit, so check
-        <a href="docs/devices.html">Supported devices</a> before you flash a
-        card that holds data you need.
-      </p>
-
+      <p class="rv">GallaOS currently targets the <strong>Anbernic RG Rotate</strong> (Unisoc UMS512 / T618). Do not flash these images to other handhelds. Read the boot requirements and installation guide before writing an SD card.</p>
+      <div class="grid dev rv">
+        <div class="card"><div class="im"><img src="assets/device.png" alt="Anbernic RG Rotate" loading="lazy"/></div><h3>Anbernic RG Rotate</h3><p>Unisoc UMS512 / T618 · <code>ums512-rg-rotate.dtb</code></p><a class="btn p" href="https://github.com/GallaOS/GallaOS/releases/latest">Latest releases</a><a class="btn" href="docs/getting-started.html">Install guide</a></div>
+      </div>
+      <blockquote class="rv">Important: booting from SD requires a compatible custom SPL on the device's eMMC and a correctly populated U-Boot partition on the card. The GALLA boot partition must remain partition 2. Review the <a href="docs/getting-started.html">full boot guide</a> before proceeding.</blockquote>
       <h2 id="community" class="rv"><span>#</span>Community</h2>
-      <p class="rv">Chat, get support and help the project grow.</p>
+      <p class="rv">GallaOS is community driven. Join the discussion, share feedback and help improve support for the RG Rotate.</p>
       <a class="btn p" href="https://discord.gg/PmQeRvpGa">Join the Discord</a>
-
-      <h2 id="credits" class="rv"><span>#</span>Credits &amp; Thanks</h2>
+      <h2 id="credits" class="rv"><span>#</span>Credits &amp; thanks</h2>
       <ul class="rv">
-        <li>
-          Credits to Knulli for the Linux kernel, bootloader and Device Trees
-          RG OS boots with.
-        </li>
-        <li>
-          Thanks to the Buildroot, RetroArch and libretro projects and the
-          authors of the emulator cores RG OS ships.
-        </li>
-        <li>
-          The launcher uses the Inter typeface, licensed under the SIL Open
-          Font License.
-        </li>
-        <li>
-          Thanks to our testers for testing out RG OS, reporting bugs and
-          giving feedback.
-        </li>
+        <li>Thanks to the Linux kernel and RG Rotate work maintained by <a href="https://github.com/beebono">beebono</a>.</li>
+        <li>Built with <a href="https://buildroot.org/">Buildroot</a>, <a href="https://www.retroarch.com/">RetroArch</a>, and the <a href="https://www.libretro.com/">libretro</a> ecosystem.</li>
+        <li>Thanks to the emulator core authors, Mesa, SDL2, and all contributors and testers.</li>
       </ul>
     </main>
-    <footer class="sf">
-      <div class="sfi">
-        <div class="sfb">
-          <b>RG <i>OS</i></b>
-          <p>Open-source Linux emulation distribution for retro handhelds.</p>
-        </div>
-        <div class="sfl">
-          <a href="docs/index.html">Docs</a><a href="#download">Download</a
-          ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
-          ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
-        </div>
-        <p class="sfn">
-          RG OS is open source. RG OS does not provide games or BIOS files.
-        </p>
-      </div>
-    </footer>
+    <footer class="sf"><div class="sfi"><div class="sfb"><b>GALLA<i>OS</i></b><p>Minimal Linux emulation firmware for the Anbernic RG Rotate.</p></div><div class="sfl"><a href="docs/index.html">Docs</a><a href="#download">Download</a><a href="https://github.com/GallaOS/GallaOS">GitHub</a><a href="https://discord.gg/PmQeRvpGa">Discord</a></div><p class="sfn">GallaOS is open source. It does not distribute games or BIOS files.</p></div></footer>
     <script>
-      const D = [
-        [
-          "Anbernic RG34XX-SP",
-          "rg34xxsp",
-          "clamshell",
-          "#e2b52e",
-          "Allwinner H700",
-          "720x480",
-          "Cortex-A53",
-        ],
-        [
-          "Anbernic RG35XX H",
-          "rg35xxh",
-          "hori",
-          "#454545",
-          "Allwinner H700",
-          "640x480",
-          "Cortex-A53",
-        ],
-        [
-          "TrimUI Smart Pro",
-          "tsp",
-          "hori",
-          "#3b3b3b",
-          "Allwinner A133",
-          "Portrait panel",
-          "Cortex-A53",
-        ],
-      ];
-      const dp = (x, y) =>
-          `<rect class="k" x="${x - 13}" y="${y - 4}" width="26" height="8" rx="2"/><rect class="k" x="${x - 4}" y="${y - 13}" width="8" height="26" rx="2"/>`,
-        bt = (x, y) =>
-          [
-            [0, -9],
-            [9, 0],
-            [0, 9],
-            [-9, 0],
-          ]
-            .map(
-              (o) =>
-                `<circle class="k" cx="${x + o[0]}" cy="${y + o[1]}" r="4.5"/>`,
-            )
-            .join("");
-      const art = (t, c) => {
-        const s = `<svg viewBox="0 0 200 130" role="img" aria-hidden="true">`;
-        if (t == "hori" || t == "hori1")
-          return (
-            s +
-            `<rect class="b" x="8" y="20" width="184" height="92" rx="20" fill="${c}"/><rect class="sc" x="58" y="30" width="84" height="62" rx="4"/><rect class="gl" x="68" y="38" width="30" height="4" rx="2"/>${dp(32, 58)}${bt(168, 58)}<circle class="k" cx="38" cy="90" r="7"/>${t == "hori" ? `<circle class="k" cx="162" cy="90" r="7"/>` : ""}</svg>`
-          );
-        if (t == "rot")
-          return (
-            s +
-            `<rect class="b" x="38" y="6" width="124" height="118" rx="18" fill="${c}"/><g transform="rotate(-8 100 48)"><rect class="sc" x="54" y="20" width="92" height="56" rx="4"/><rect class="gl" x="62" y="27" width="28" height="4" rx="2"/></g>${dp(66, 102)}${bt(134, 102)}</svg>`
-          );
-        const a = t == "clam" ? [112, 42] : [112, 38];
-        return (
-          s +
-          `<rect class="b" x="30" y="4" width="140" height="60" rx="10" fill="${c}"/><rect class="sc" x="44" y="${t == "clam" ? 12 : 14}" width="${a[0]}" height="${a[1]}" rx="3"/><rect class="gl" x="52" y="20" width="30" height="4" rx="2"/><rect class="h" x="26" y="66" width="148" height="5" rx="2.5"/><rect class="b" x="30" y="73" width="140" height="52" rx="14" fill="${c}"/>${dp(58, 98)}${bt(142, 98)}<rect class="k" x="88" y="108" width="10" height="4" rx="2"/><rect class="k" x="102" y="108" width="10" height="4" rx="2"/></svg>`
-        );
-      };
-      const B = (s) => s.replace(/\s/g, "");
-      const DOC = {
-        rg34xxsp: "docs/rg34xxsp.html",
-        rg35xxh: "docs/rg35xxh.html",
-        tsp: "docs/trimui-smart-pro.html",
-      };
-      const TGT = {
-        rg34xxsp: "anbernic-rg34xx-sp",
-        rg35xxh: "anbernic-rg35xx-h",
-        tsp: "trimui-smart-pro",
-      };
-      const IMG = {
-        rg34xxsp: "assets/rg34xxsp.png",
-        rg35xxh: "assets/rg35xxh.png",
-        tsp: "assets/trimui-smart-pro.png",
-      };
-      window.ART = D.map((d) => art(d[2], d[3]));
-      document.getElementById("dv").innerHTML = D.map(
-        (d, i) =>
-          `<div class="card" style="--d:${i * 80}ms"><div class="im">${IMG[d[1]] ? `<img src="${IMG[d[1]]}" alt="${d[0]}" loading="lazy" onerror="this.parentNode.innerHTML=window.ART[${i}]">` : window.ART[i]}</div><h3>${d[0]}</h3><p>${d[4]} · ${d[5]} · ${d[6]}</p><p><code>${TGT[d[1]]}</code></p><a class="btn p" href="https://github.com/RGOS-CFW/RGOS/releases/latest">Download</a><a class="btn" href="${DOC[d[1]]}">Docs</a></div>`,
-      ).join("");
-      const io = new IntersectionObserver(
-        (es) =>
-          es.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("in");
-              io.unobserve(e.target);
-            }
-          }),
-        { threshold: 0.08 },
-      );
-      document.querySelectorAll(".rv").forEach((e, i) => {
-        e.style.transitionDelay = (i % 3) * 80 + "ms";
-        io.observe(e);
-      });
-      const pg = document.getElementById("pg");
-      addEventListener(
-        "scroll",
-        () => {
-          const h = document.documentElement;
-          pg.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`;
-        },
-        { passive: true },
-      );
-      document.querySelectorAll(".card").forEach((c) =>
-        c.addEventListener("mousemove", (e) => {
-          const r = c.getBoundingClientRect();
-          c.style.setProperty("--mx", e.clientX - r.left + "px");
-          c.style.setProperty("--my", e.clientY - r.top + "px");
-        }),
-      );
-      const dr = document.getElementById("dr"),
-        op = (v) => {
-          document.body.classList.toggle("open", v);
-          dr.setAttribute("aria-hidden", !v);
-          document.getElementById("mb").setAttribute("aria-expanded", v);
-        };
-      dr.querySelectorAll("a").forEach((a, i) => a.style.setProperty("--i", i));
-      document.getElementById("mb").onclick = () => op(true);
-      document.getElementById("mc").onclick = () => op(false);
-      document.getElementById("bd").onclick = () => op(false);
-      dr.addEventListener("click", (e) => {
-        const a = e.target.closest("a");
-        if (a && a.id != "th") op(false);
-      });
-      addEventListener("keydown", (e) => {
-        if (e.key == "Escape") op(false);
-      });
-      const secs = [...dr.querySelectorAll("a")]
-        .map((a) => [
-          a,
-          document.getElementById(a.getAttribute("href").slice(1)),
-        ])
-        .filter((x) => x[1]);
-      addEventListener(
-        "scroll",
-        () => {
-          let cur = null;
-          secs.forEach((s) => {
-            if (s[1].getBoundingClientRect().top < 120) cur = s[0];
-          });
-          secs.forEach((s) => s[0].classList.toggle("on", s[0] == cur));
-        },
-        { passive: true },
-      );
-      document.getElementById("th").onclick = (e) => {
-        e.preventDefault();
-        const r = document.documentElement,
-          cur =
-            r.dataset.theme ||
-            (matchMedia("(prefers-color-scheme:light)").matches ? "light" : "dark"),
-          n = cur === "dark" ? "light" : "dark";
-        r.dataset.theme = n;
-        try {
-          localStorage.setItem("rgos-theme", n);
-        } catch (err) {}
-      };
+      const menu=document.getElementById("dr"),open=document.getElementById("mb");
+      function toggle(v){document.body.classList.toggle("open",v);open.setAttribute("aria-expanded",String(v));menu.setAttribute("aria-hidden",String(!v));}
+      open.onclick=()=>toggle(!document.body.classList.contains("open"));
+      document.getElementById("mc").onclick=()=>toggle(false);
+      document.getElementById("bd").onclick=()=>toggle(false);
+      menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>toggle(false)));
+      document.getElementById("th").onclick=e=>{e.preventDefault();let r=document.documentElement,c=r.dataset.theme||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),n=c==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("gallaos-theme",n)}catch(_){}};
+      addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)});
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("seen")}),{threshold:.08});
+      document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+      addEventListener("scroll",()=>{let h=document.documentElement;document.getElementById("pg").style.transform="scaleX("+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+")"});
     </script>
   </body>
 </html>

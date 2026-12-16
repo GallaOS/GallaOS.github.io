@@ -1,124 +1,61 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Getting started · RG OS Docs</title>
-    <meta name="description" content="Flash RG OS to a microSD card, boot it for the first time and add games." />
-    <link rel="stylesheet" href="style.css" />
-    <script>
-      try {
-        var t = localStorage.getItem("rgos-theme");
-        if (t) document.documentElement.dataset.theme = t;
-      } catch (e) {}
-    </script>
-  </head>
-  <body>
-    <nav class="top">
-      <button id="mb" aria-label="Open menu" aria-expanded="false">☰</button
-      ><a class="brand" href="../index.html"
-        ><b>RG <i>OS</i></b></a
-      ><span class="crumb"><a href="index.html">Docs</a></span
-      ><a class="lk" href="../index.html#download">Download</a
-      ><button id="th" aria-label="Toggle theme">◐</button>
-    </nav>
-    <div id="bd"></div>
-    <div class="wrap">
-      <aside id="sb" aria-label="Documentation">
-        <a class="home" href="index.html">Documentation home</a>
-        <h4>Start here</h4>
-        <a href="getting-started.html" class="on" aria-current="page">Getting started</a>
-        <a href="install-guide.html">Install guide</a>
-        <a href="add-games.html">Add games</a>
-        <a href="devices.html">Supported devices</a>
-        <a href="sd-card-layout.html">SD card layout</a>
-        <h4>Devices</h4>
-        <a href="rg34xxsp.html">Anbernic RG34XX-SP</a>
-        <a href="rg35xxh.html">Anbernic RG35XX H</a>
-        <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
-        <h4>Using RG OS</h4>
-        <a href="launcher.html">Launcher, favorites and history</a>
-        <a href="controls.html">Controls and hotkeys</a>
-        <a href="in-game-menu.html">In-game menu</a>
-        <a href="settings.html">Settings reference</a>
-        <a href="updates.html">Updating RG OS</a>
-        <h4>Systems and games</h4>
-        <a href="systems.html">Supported systems</a>
-        <a href="bios.html">BIOS files</a>
-        <a href="cover-art.html">Cover art</a>
-        <h4>Help</h4>
-        <a href="changelog.html">Changelog</a>
-        <a href="troubleshooting.html">Troubleshooting</a>
-        <a href="logs.html">Logs and diagnostic files</a>
-        <a href="faq.html">FAQ</a>
-        <h4>Building RG OS</h4>
-        <a href="building.html">Build options</a>
-        <a href="build-workflow.html">Build RGOS in GitHub Actions</a>
-      </aside>
-      <main>
-        <article>
-          <h1 id="getting-started">Getting started</h1>
-          <p class="lead">
-            RG OS runs from a microSD card. You write an image to the card,
-            put it in your handheld, and the first boot sets up a
-            <strong>SHARE</strong> partition where your games, saves and BIOS
-            files live. Nothing is installed to the device's internal storage.
-          </p>
-          <h2 id="what-you-need">What you need</h2>
-          <ul>
-            <li>A supported handheld: the <a href="rg34xxsp.html">Anbernic RG34XX-SP</a>, the <a href="rg35xxh.html">Anbernic RG35XX H</a> or the <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>.</li>
-            <li>A microSD card (a dedicated card is best; flashing erases it).</li>
-            <li>A computer and an image-writing application.</li>
-            <li>Game ROMs you own. RG OS does not provide games or BIOS files.</li>
-          </ul>
-          <h2 id="steps">Steps</h2>
-          <ol>
-            <li>Download the image for your exact device from the <a href="https://github.com/RGOS-CFW/RGOS/releases/latest">latest release</a>. Image names look like <code>RGOS-trimui-smart-pro-YYYYMMDD.img.gz</code>.</li>
-            <li>Decompress the <code>.img.gz</code> file.</li>
-            <li>Write the resulting disk image to the microSD card (see the <a href="install-guide.html">Install guide</a>).</li>
-            <li>Insert the card and power on. A RG OS splash shows for about five seconds, then the home screen appears.</li>
-            <li>Leave the device on for a minute on the first boot while it creates the SHARE partition.</li>
-            <li>Power off, put the card in a computer, and copy ROMs into <code>roms/&lt;system&gt;/</code> on the SHARE partition (<a href="add-games.html">Add games</a>).</li>
-            <li>Put the card back, choose <strong>Games</strong>, pick a system and a game.</li>
-          </ol>
-          <blockquote>
-            Use only the image built for your device. Writing an image erases
-            everything on the card, so back up anything you want to keep first.
-          </blockquote>
-          <h2 id="images">Which image do I download?</h2>
-          <div class="tw"><table><thead><tr><th>Device</th><th>Image file</th></tr></thead><tbody><tr><td>Anbernic RG34XX-SP</td><td><code>RGOS-anbernic-rg34xx-sp-YYYYMMDD.img.gz</code></td></tr><tr><td>Anbernic RG35XX H</td><td><code>RGOS-anbernic-rg35xx-h-YYYYMMDD.img.gz</code></td></tr><tr><td>TrimUI Smart Pro</td><td><code>RGOS-trimui-smart-pro-YYYYMMDD.img.gz</code></td></tr></tbody></table></div>
-          <h2 id="next">Next</h2>
-          <ul>
-            <li><a href="controls.html">Controls and hotkeys</a></li>
-            <li><a href="launcher.html">Launcher, favorites and history</a></li>
-            <li><a href="systems.html">Supported systems</a> and <a href="bios.html">BIOS files</a></li>
-            <li><a href="troubleshooting.html">Troubleshooting</a> if something does not boot</li>
-          </ul>
-        </article>
-        <div class="pn">
-          <a class="r" href="install-guide.html"><small>Next</small>Install guide</a>
-        </div>
-      </main>
-    </div>
-    <footer class="sf">
-      <div class="sfi">
-        <div class="sfb">
-          <b>RG <i>OS</i></b>
-          <p>Open-source Linux emulation distribution for retro handhelds.</p>
-        </div>
-        <div class="sfl">
-          <a href="index.html">Docs</a><a href="../index.html#download">Download</a
-          ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
-          ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
-        </div>
-        <p class="sfn">
-          RG OS is open source. RG OS does not provide games or BIOS files.
-        </p>
-      </div>
-    </footer>
-    <script src="docs.js"></script>
-  </body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build, install and update · GallaOS Docs</title><meta name="description" content="Build, install and update for GallaOS on the Anbernic RG Rotate.">
+<link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("gallaos-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head>
+<body><nav class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><a class="brand" href="../index.html"><b>GALLA<i>OS</i></b></a><span class="crumb"><a href="index.html">Docs</a></span><a class="lk" href="../index.html#download">Download</a><button id="th" aria-label="Toggle theme">◐</button></nav><div id="bd"></div><div class="wrap"><aside id="sb" aria-label="Documentation"><h4>GallaOS</h4>
+<a href="index.html">Documentation home</a>
+<h4>Start here</h4>
+<a href="overview.html">Overview and features</a>
+<a href="getting-started.html">Build, install and update</a>
+<h4>Using GallaOS</h4>
+<a href="roms-and-launcher.html">ROMs and launcher</a>
+<a href="emulation.html">Emulators, cores and BIOS</a>
+<a href="customization-and-connectivity.html">Customization and connectivity</a>
+<h4>Technical</h4>
+<a href="system-architecture.html">Boot and runtime architecture</a>
+<a href="troubleshooting-and-development.html">Troubleshooting and development</a></aside><main><article><h1>Getting started</h1>
+<p>This guide covers building an image, writing it to an SD card, boot requirements,
+and updating an existing installation.</p>
+<h2>Build</h2>
+<p>Push to <code>main</code>, open a PR, or run <strong>Actions &gt; Build GallaOS</strong> (enter a GallaOS version such as <code>0.4</code>; the kernel repo/ref are optional inputs). Push a tag like <code>v0.1</code> to publish a release. The workflow fails with <code>Buildroot did not accept: &lt;option&gt;</code> if <code>galla_defconfig</code> contains an option the Buildroot version doesn't know.</p>
+<p>Artifacts: <code>Image</code>, <code>ums512-rg-rotate.dtb</code>, <code>rootfs.squashfs</code>, <code>galla-sdcard.img.gz</code>, <code>update.tar</code>, <code>SHA256SUMS</code>. Builds are stamped <code>&lt;version&gt;-&lt;date&gt;-&lt;commit&gt;</code> into <code>/etc/galla-release</code>.</p>
+<p>Native Linux / WSL build (Ubuntu or Debian recommended):</p>
+<pre><code class="language-bash">sudo apt-get update
+sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev \
+  libncurses-dev cpio unzip rsync file wget curl git python3 perl \
+  mtools dosfstools fdisk device-tree-compiler
+
+# From the repository root; the first build downloads Buildroot and can take
+# a while. Subsequent builds reuse ./dl, ./out and the compiler cache.
+GALLA_VERSION=0.4 JOBS=&quot;$(nproc)&quot; ./build.sh
+</code></pre>
+<p><code>build.sh</code> follows the same Buildroot configuration, kernel repository/ref,
+release stamping, checks and artifact assembly as the GitHub Actions workflow.
+It downloads the default RG Rotate DHTB U-Boot automatically. To use a local
+image or override build inputs:</p>
+<pre><code class="language-bash">UBOOT_IMG=/path/to/uboot_dhtb.img GALLA_VERSION=0.5 ./build.sh
+KERNEL_REPO=https://example.com/linux.git KERNEL_REF=my-branch ./build.sh
+./build.sh --help
+</code></pre>
+<p>The finished files are written to <code>artifacts/</code> (<code>galla-sdcard.img.gz</code>,
+<code>update.tar</code>, kernel, DTB, <code>rootfs.squashfs</code> and <code>SHA256SUMS</code>). The build requires
+several GB of free disk space; allow substantially more for Buildroot downloads,
+intermediate objects and the compiler cache. WSL2 is supported; build inside
+the Linux filesystem (for example <code>~/src/GallaOS</code>), not under <code>/mnt/c</code>, for
+better filesystem performance. Do not run the build with <code>sudo</code>.</p>
+<h2>Boot it</h2>
+<pre><code class="language-bash">gunzip galla-sdcard.img.gz
+sudo dd if=galla-sdcard.img of=/dev/sdX bs=4M conv=fsync status=progress
+</code></pre>
+<p>GPT layout: p1 = 16 MiB raw <code>uboot</code> slot, p2 = 256 MiB FAT32 <code>GALLA</code> (bootable: <code>/Image</code>, DTB, <code>/extlinux/extlinux.conf</code>); <code>ROMS</code> is created in the free space on first boot. <strong>U-Boot scans <code>mmc 1:2</code>, so <code>GALLA</code> must stay partition 2.</strong></p>
+<p>The stock SPL never boots from the SD card, so you need a custom SPL on the eMMC (one-time, e.g. beebono's SPL flasher or GammaOS Nano 1.4+) and a <code>uboot</code> partition on the card. <code>make-sdcard.sh</code> refuses to build without <code>UBOOT_IMG</code> (CI downloads one via the <code>uboot_url</code> input). An empty <code>uboot</code> partition hangs the device. <code>ALLOW_NO_UBOOT=1</code> skips it, only useful if your eMMC U-Boot already scans the SD card.</p>
+<h2>Updating</h2>
+<p>Every CI build publishes <code>update.tar</code> (<code>scripts/make-update.sh</code> makes it locally). It replaces the kernel (<code>Image</code>) and DTB on the <code>GALLA</code> partition and the OS image (<code>rootfs.squashfs</code>) on the <code>GALLASYS</code> partition. Two ways to apply it:</p>
+<ul>
+<li><strong>Over Wi-Fi:</strong> connect in <strong>Configuration &gt; Connectivity</strong>, then pick <strong>Configuration &gt; Check for updates</strong>. The launcher asks GitHub for the newest release (prereleases are included and marked) and offers it if it is newer than the running build. Accepting downloads <code>update.tar</code> to <code>ROMS:/update/</code>, checks that it holds the expected files, and reboots into the update. This is done by <code>/usr/bin/galla-update</code> (<code>check</code> / <code>install</code>).</li>
+<li><strong>From a PC:</strong> copy <code>update.tar</code> to <code>ROMS:/update/update.tar</code> and reboot.</li>
+</ul>
+<p>Either way, a progress bar shows under the logo on the next boot, then the device reboots itself.</p>
+<p>The tar holds <code>Image</code>, <code>ums512-rg-rotate.dtb</code>, <code>rootfs.squashfs</code>, <code>VERSION</code> and <code>SHA256SUMS</code>. <code>S35galla-update</code> rejects anything else, verifies checksums, needs enough free space and a battery of 25%+ (or charging), and swaps the boot files in atomically. A rejected tar becomes <code>update.tar.failed</code>; the reason is in <code>ROMS:/update/update.log</code>. The OS image is written last, from RAM (<code>galla-apply-rootfs</code>), and read back and checksummed; this is the one step that is not atomic, so do not power off while the progress bar is showing. If a new OS image is ever bigger than the <code>GALLASYS</code> partition the update is rejected and that release needs a reflash. U-Boot, the SPL and ROMS are never touched. The running build is shown under Information &gt; Device Details.</p>
+</article></main></div>
+<footer class="sf"><div class="sfi"><div class="sfb"><b>GALLA<i>OS</i></b><p>Minimal Buildroot-based Linux emulation firmware for the Anbernic RG Rotate.</p></div><div class="sfl"><a href="index.html">Docs</a><a href="../index.html#download">Download</a><a href="https://github.com/GallaOS/GallaOS">GitHub</a><a href="https://discord.gg/PmQeRvpGa">Discord</a></div><p class="sfn">GallaOS does not provide games, copyrighted content or BIOS files.</p></div></footer><script src="docs.js"></script></body></html>

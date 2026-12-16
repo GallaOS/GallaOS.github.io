@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overview and features · GallaOS Docs</title><meta name="description" content="Overview and features for GallaOS on the Anbernic RG Rotate.">
+<link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("gallaos-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head>
+<body><nav class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><a class="brand" href="../index.html"><b>GALLA<i>OS</i></b></a><span class="crumb"><a href="index.html">Docs</a></span><a class="lk" href="../index.html#download">Download</a><button id="th" aria-label="Toggle theme">◐</button></nav><div id="bd"></div><div class="wrap"><aside id="sb" aria-label="Documentation"><h4>GallaOS</h4>
+<a href="index.html">Documentation home</a>
+<h4>Start here</h4>
+<a href="overview.html">Overview and features</a>
+<a href="getting-started.html">Build, install and update</a>
+<h4>Using GallaOS</h4>
+<a href="roms-and-launcher.html">ROMs and launcher</a>
+<a href="emulation.html">Emulators, cores and BIOS</a>
+<a href="customization-and-connectivity.html">Customization and connectivity</a>
+<h4>Technical</h4>
+<a href="system-architecture.html">Boot and runtime architecture</a>
+<a href="troubleshooting-and-development.html">Troubleshooting and development</a></aside><main><article><h1>GallaOS overview</h1>
+<p>GallaOS is a minimal Buildroot-based Linux emulation CFW for the Anbernic RG Rotate
+(Unisoc UMS512/T618). It aims to provide a customisable, feature-filled Linux
+emulation experience.</p>
+<h2>Frontend</h2>
+<p>The SDL2 launcher is maintained separately in <a href="https://github.com/GallaOS/GallaOS-Xenon">GallaOS-Xenon</a> and is fetched by the GallaOS Buildroot package during a clean package build.</p>
+<h2>Kernel</h2>
+<p><a href="https://github.com/beebono/linux-mainline-sprd"><code>beebono/linux-mainline-sprd</code></a>
+(branch <code>rg-rotate</code>, <code>ums512_defconfig</code>, DTB <code>ums512-rg-rotate.dtb</code>), as used by
+<a href="https://github.com/beebono/rg-rotate-linux"><code>beebono/rg-rotate-linux</code></a>.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Fast boot:</strong> the whole OS runs from RAM (initramfs inside the kernel <code>Image</code>); the boot logo shows as soon as the display driver is up.</li>
+<li><strong>Zero-setup SD card:</strong> first boot creates a FAT32 <code>ROMS</code> partition in the free space. Disks without a <code>GALLA</code> partition are never touched, so the internal eMMC is safe.</li>
+<li><strong>Drop-in ROMs:</strong> put games anywhere under <code>roms/</code>, at any depth. No fixed system folders (<a href="#roms">ROMs</a>).</li>
+<li><strong>25 systems out of the box:</strong> NES / Famicom Disk System, Super Nintendo, Nintendo 64, Sega Dreamcast, Neo Geo, PC Engine / CD, Atari 2600, PlayStation, Game Boy / Color / Advance, Neo Geo Pocket / Color, Mega Drive, Master System, Game Gear, SG-1000, Sega CD, WonderSwan / Color, PICO-8, Sega Saturn (<a href="#cores">Cores</a>).</li>
+<li><strong>Pixel-art launcher:</strong> cover art, favourites, history, play counts, sortable lists, and a per-game/folder options menu (<a href="#launcher">Launcher</a>).</li>
+<li><strong>Drop-in shaders:</strong> built-in Off / LCD grid / DMG (Game Boy) screen shaders, and any <code>.glsl</code> you put in <code>ROMS:/galla/shaders/</code> shows up in the shader list automatically (<a href="#shaders">Shaders</a>).</li>
+<li><strong>BIOS checks:</strong> the launcher names the BIOS file a system needs instead of failing silently (<a href="#bios-files">BIOS files</a>).</li>
+<li><strong>Sleep:</strong> tap the power button and the device suspends with your game frozen exactly where it was; tap again and it carries on, or let it sleep by itself after a set idle time (<a href="customization-and-connectivity.html#sleep-power-button">Sleep</a>).</li>
+<li><strong>On-device settings:</strong> timezone, clock format, battery percentage, hide empty systems, sort, brightness, volume, screen timeout, show FPS; color scheme, font size, list density, artwork mode, shader and boot logo; Wi-Fi and Bluetooth; and the core each system uses, with that core's own settings (<a href="#launcher">Configuration</a>). Left/Right nudge a value by one, A cycles or toggles it.</li>
+<li><strong>Core Installer and per-core settings:</strong> install alternative cores over Wi-Fi (or from the SD card), pick the default core per system, and tune every core (built-in or installed) from the launcher (<a href="#core-installer">Core Installer</a>, <a href="#core-settings">Core settings</a>).</li>
+<li><strong>Safe updates without reflashing:</strong> <strong>Configuration &gt; Check for updates</strong> downloads the latest release over Wi-Fi, or drop <code>update.tar</code> into <code>ROMS:/update/</code> and reboot (<a href="#updating">Updating</a>).</li>
+<li><strong>Hackable from a PC:</strong> boot logo, <code>retroarch-user.cfg</code>, <code>env.sh</code>, launcher scripts in <code>galla/apps</code>, and a <code>retroarch-last.log</code> that explains slow games.</li>
+</ul>
+</article></main></div>
+<footer class="sf"><div class="sfi"><div class="sfb"><b>GALLA<i>OS</i></b><p>Minimal Buildroot-based Linux emulation firmware for the Anbernic RG Rotate.</p></div><div class="sfl"><a href="index.html">Docs</a><a href="../index.html#download">Download</a><a href="https://github.com/GallaOS/GallaOS">GitHub</a><a href="https://discord.gg/PmQeRvpGa">Discord</a></div><p class="sfn">GallaOS does not provide games, copyrighted content or BIOS files.</p></div></footer><script src="docs.js"></script></body></html>

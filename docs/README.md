@@ -1,14 +1,15 @@
-Folder for documentation files.
+# GallaOS website documentation
 
-Every page is a standalone HTML file that repeats the same sidebar, so a new page needs its link added to the sidebar of all pages.
+The website documentation is published as standalone HTML pages using the shared stylesheet and navigation script.
 
-| Section | Pages |
+| Page | Source of truth |
 |---|---|
-| Start here | getting-started, install-guide, add-games, devices, sd-card-layout |
-| Devices | rg35xxh, trimui-smart-pro |
-| Using RG OS | launcher, controls, in-game-menu, settings (incl. Connectivity and Core Installer), updates |
-| Systems and games | systems, bios, cover-art |
-| Help | changelog (generated), troubleshooting, logs, faq |
-| Building RG OS | building, build-workflow |
+| `overview.html` | `GallaOS/documentation/overview.md` |
+| `getting-started.html` | `GallaOS/documentation/getting-started.md` |
+| `roms-and-launcher.html` | `GallaOS/documentation/roms-and-launcher.md` |
+| `emulation.html` | `GallaOS/documentation/emulation.md` |
+| `customization-and-connectivity.html` | `GallaOS/documentation/customization-and-connectivity.md` |
+| `system-architecture.html` | `GallaOS/documentation/system-architecture.md` |
+| `troubleshooting-and-development.html` | `GallaOS/documentation/troubleshooting-and-development.md` |
 
-The system list, file types and cores in `systems.html` and `add-games.html` come from the `SYSTEMS[]` table in `distributions/RGOS/src/launcher/launcher.c` of the RGOS repository. BIOS names in `bios.html` follow the libretro core info files.
+The other legacy RGOS page URLs are retained as redirects to the relevant GallaOS guide. GallaOS currently targets the Anbernic RG Rotate only; do not restore the old RG34XX-SP, RG35XX H or TrimUI Smart Pro device pages unless those targets are implemented and validated in the GallaOS repository.

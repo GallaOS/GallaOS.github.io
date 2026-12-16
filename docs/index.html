@@ -1,108 +1,31 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Documentation · RG OS Docs</title>
-    <meta name="description" content="RG OS documentation: install, controls, supported systems, BIOS, settings, building and troubleshooting." />
-    <link rel="stylesheet" href="style.css" />
-    <script>
-      try {
-        var t = localStorage.getItem("rgos-theme");
-        if (t) document.documentElement.dataset.theme = t;
-      } catch (e) {}
-    </script>
-  </head>
-  <body>
-    <nav class="top">
-      <button id="mb" aria-label="Open menu" aria-expanded="false">☰</button
-      ><a class="brand" href="../index.html"
-        ><b>RG <i>OS</i></b></a
-      ><span class="crumb"><a href="index.html">Docs</a></span
-      ><a class="lk" href="../index.html#download">Download</a
-      ><button id="th" aria-label="Toggle theme">◐</button>
-    </nav>
-    <div id="bd"></div>
-    <div class="wrap">
-      <aside id="sb" aria-label="Documentation">
-        <a class="home on" href="index.html">Documentation home</a>
-        <h4>Start here</h4>
-        <a href="getting-started.html">Getting started</a>
-        <a href="install-guide.html">Install guide</a>
-        <a href="add-games.html">Add games</a>
-        <a href="devices.html">Supported devices</a>
-        <a href="sd-card-layout.html">SD card layout</a>
-        <h4>Devices</h4>
-        <a href="rg34xxsp.html">Anbernic RG34XX-SP</a>
-        <a href="rg35xxh.html">Anbernic RG35XX H</a>
-        <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
-        <h4>Using RG OS</h4>
-        <a href="launcher.html">Launcher, favorites and history</a>
-        <a href="controls.html">Controls and hotkeys</a>
-        <a href="in-game-menu.html">In-game menu</a>
-        <a href="settings.html">Settings reference</a>
-        <a href="updates.html">Updating RG OS</a>
-        <h4>Systems and games</h4>
-        <a href="systems.html">Supported systems</a>
-        <a href="bios.html">BIOS files</a>
-        <a href="cover-art.html">Cover art</a>
-        <h4>Help</h4>
-        <a href="changelog.html">Changelog</a>
-        <a href="troubleshooting.html">Troubleshooting</a>
-        <a href="logs.html">Logs and diagnostic files</a>
-        <a href="faq.html">FAQ</a>
-        <h4>Building RG OS</h4>
-        <a href="building.html">Build options</a>
-        <a href="build-workflow.html">Build RGOS in GitHub Actions</a>
-      </aside>
-      <main>
-        <article>
-          <h1 id="rg-os-documentation">RG OS documentation</h1>
-          <p class="lead">
-            RG OS is an open source Linux emulation distribution for retro
-            handhelds, built on Buildroot using the Knulli Linux kernel and
-            Device Trees. It runs on the Anbernic RG34XX-SP, RG35XX H and the TrimUI Smart Pro.
-          </p>
-          <div class="quick">
-            <a class="btn p" href="getting-started.html">Getting started</a
-            ><a class="btn" href="systems.html">Supported systems</a
-            ><a class="btn" href="troubleshooting.html">Troubleshooting</a>
-          </div>
-          <h2>Start here</h2>
-          <div class="grid"><a class="card" href="getting-started.html"><h3>Getting started</h3><p>Flash a card, boot for the first time and add games.</p></a><a class="card" href="install-guide.html"><h3>Install guide</h3><p>Download, verify, flash, first boot and your first game.</p></a><a class="card" href="add-games.html"><h3>Add games</h3><p>Folders, file types and how to copy ROMs to the SHARE partition.</p></a><a class="card" href="devices.html"><h3>Supported devices</h3><p>The supported handhelds and their validation status.</p></a><a class="card" href="sd-card-layout.html"><h3>SD card layout</h3><p>Partitions, and where ROMs, saves, BIOS, config and logs live.</p></a></div>
-          <h2>Devices</h2>
-          <div class="grid"><a class="card" href="rg34xxsp.html"><h3>Anbernic RG34XX-SP</h3><p>Allwinner H700, 720x480, evdev input and clamshell lid switch. Initial integration.</p></a><a class="card" href="rg35xxh.html"><h3>Anbernic RG35XX H</h3><p>Allwinner H700, 640x480, evdev input. Initial integration.</p></a><a class="card" href="trimui-smart-pro.html"><h3>TrimUI Smart Pro</h3><p>Allwinner A133. The default target, with serial pad input.</p></a></div>
-          <h2>Using RG OS</h2>
-          <div class="grid"><a class="card" href="launcher.html"><h3>Launcher, favorites and history</h3><p>Home screen, game lists, favorites, history, clock and battery.</p></a><a class="card" href="controls.html"><h3>Controls and hotkeys</h3><p>Launcher navigation and in-game hotkeys.</p></a><a class="card" href="in-game-menu.html"><h3>In-game menu</h3><p>Resume, restart or quit a running game.</p></a><a class="card" href="settings.html"><h3>Settings reference</h3><p>Timezone, clock, brightness, sticks, color scheme and home layout.</p></a><a class="card" href="updates.html"><h3>Updating RG OS</h3><p>Write the new release image; SHARE normally survives.</p></a></div>
-          <h2>Systems and games</h2>
-          <div class="grid"><a class="card" href="systems.html"><h3>Supported systems</h3><p>27 systems, their folders, file types and cores.</p></a><a class="card" href="bios.html"><h3>BIOS files</h3><p>Which systems use a BIOS file and where it goes.</p></a><a class="card" href="cover-art.html"><h3>Cover art</h3><p>Add your own PNG, JPG, BMP, GIF or TGA covers, any size.</p></a></div>
-          <h2>Help</h2>
-          <div class="grid"><a class="card" href="changelog.html"><h3>Changelog</h3><p>Dated commit history from GitHub.</p></a><a class="card" href="troubleshooting.html"><h3>Troubleshooting</h3><p>Black screens, boot problems, dead buttons and fixes.</p></a><a class="card" href="logs.html"><h3>Logs and diagnostic files</h3><p>Where logs live and how to read them.</p></a><a class="card" href="faq.html"><h3>FAQ</h3><p>Short answers to common questions.</p></a></div>
-          <h2>Building RG OS</h2>
-          <div class="grid"><a class="card" href="building.html"><h3>Build options</h3><p>Build images locally with build.sh.</p></a><a class="card" href="build-workflow.html"><h3>Build RGOS in GitHub Actions</h3><p>Build and publish releases from the Actions tab.</p></a></div>
-        </article>
-
-      </main>
-    </div>
-    <footer class="sf">
-      <div class="sfi">
-        <div class="sfb">
-          <b>RG <i>OS</i></b>
-          <p>Open-source Linux emulation distribution for retro handhelds.</p>
-        </div>
-        <div class="sfl">
-          <a href="index.html">Docs</a><a href="../index.html#download">Download</a
-          ><a href="https://github.com/RGOS-CFW/RGOS">GitHub</a
-          ><a href="https://discord.gg/PmQeRvpGa">Discord</a>
-        </div>
-        <p class="sfn">
-          RG OS is open source. RG OS does not provide games or BIOS files.
-        </p>
-      </div>
-    </footer>
-    <script src="docs.js"></script>
-  </body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Documentation · GallaOS Docs</title><meta name="description" content="GallaOS documentation for the Anbernic RG Rotate.">
+<link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("gallaos-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head>
+<body><nav class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><a class="brand" href="../index.html"><b>GALLA<i>OS</i></b></a><span class="crumb"><a href="index.html">Docs</a></span><a class="lk" href="../index.html#download">Download</a><button id="th" aria-label="Toggle theme">◐</button></nav><div id="bd"></div><div class="wrap"><aside id="sb" aria-label="Documentation"><h4>GallaOS</h4>
+<a href="index.html">Documentation home</a>
+<h4>Start here</h4>
+<a href="overview.html">Overview and features</a>
+<a href="getting-started.html">Build, install and update</a>
+<h4>Using GallaOS</h4>
+<a href="roms-and-launcher.html">ROMs and launcher</a>
+<a href="emulation.html">Emulators, cores and BIOS</a>
+<a href="customization-and-connectivity.html">Customization and connectivity</a>
+<h4>Technical</h4>
+<a href="system-architecture.html">Boot and runtime architecture</a>
+<a href="troubleshooting-and-development.html">Troubleshooting and development</a></aside><main><article><h1>GallaOS documentation</h1>
+<p class="lead">GallaOS is a minimal, customisable Buildroot-based Linux emulation distribution for the <strong>Anbernic RG Rotate</strong> (Unisoc UMS512 / T618). These guides describe the current GallaOS source tree and its runtime behavior.</p>
+<div class="quick"><a class="btn p" href="getting-started.html">Build and install</a><a class="btn" href="roms-and-launcher.html">Using GallaOS</a><a class="btn" href="troubleshooting-and-development.html">Troubleshooting</a></div>
+<h2>Start here</h2><div class="grid">
+<a class="card" href="overview.html"><h3>Overview and features</h3><p>What GallaOS includes, supported hardware and project repositories.</p></a>
+<a class="card" href="getting-started.html"><h3>Build, install and update</h3><p>Build locally or with Actions, flash the SD card and apply updates safely.</p></a>
+<a class="card" href="roms-and-launcher.html"><h3>ROMs and launcher</h3><p>Copy games, browse collections, use the launcher and configure game entries.</p></a>
+<a class="card" href="emulation.html"><h3>Emulators, cores and BIOS</h3><p>Core list, file extensions, BIOS placement, core installation and settings.</p></a>
+<a class="card" href="customization-and-connectivity.html"><h3>Customization and connectivity</h3><p>Themes, shaders, Wi-Fi, Bluetooth, SSH, sleep and power controls.</p></a>
+<a class="card" href="system-architecture.html"><h3>Boot and runtime architecture</h3><p>Partition layout, first-boot setup, runtime payloads and update design.</p></a>
+<a class="card" href="troubleshooting-and-development.html"><h3>Troubleshooting and development</h3><p>Logs, performance diagnosis, input, in-game menu and development notes.</p></a>
+</div>
+<h2>Project repositories</h2>
+<ul><li><a href="https://github.com/GallaOS/GallaOS">GallaOS</a> — Buildroot configuration, kernel integration, system services and image build.</li><li><a href="https://github.com/GallaOS/GallaOS-Xenon">Xenon</a> — SDL2 launcher/frontend.</li><li><a href="https://github.com/GallaOS/GallaOS-Radon">Radon</a> — built-in GLSL shaders.</li><li><a href="https://github.com/GallaOS/GallaOS-Gallium">Gallium</a> — lightweight libretro loader.</li><li><a href="https://github.com/GallaOS/GallaOS-Argon">Argon</a> — optional applications.</li></ul>
+<blockquote>GallaOS currently documents one supported target: the Anbernic RG Rotate. Do not use its images or boot instructions on other devices.</blockquote></article></main></div>
+<footer class="sf"><div class="sfi"><div class="sfb"><b>GALLA<i>OS</i></b><p>Minimal Buildroot-based Linux emulation firmware for the Anbernic RG Rotate.</p></div><div class="sfl"><a href="index.html">Docs</a><a href="../index.html#download">Download</a><a href="https://github.com/GallaOS/GallaOS">GitHub</a><a href="https://discord.gg/PmQeRvpGa">Discord</a></div><p class="sfn">GallaOS does not provide games, copyrighted content or BIOS files.</p></div></footer><script src="docs.js"></script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Troubleshooting and development · GallaOS Docs</title><meta name="description" content="Troubleshooting and development for GallaOS on the Anbernic RG Rotate.">
+<link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("gallaos-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head>
+<body><nav class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><a class="brand" href="../index.html"><b>GALLA<i>OS</i></b></a><span class="crumb"><a href="index.html">Docs</a></span><a class="lk" href="../index.html#download">Download</a><button id="th" aria-label="Toggle theme">◐</button></nav><div id="bd"></div><div class="wrap"><aside id="sb" aria-label="Documentation"><h4>GallaOS</h4>
+<a href="index.html">Documentation home</a>
+<h4>Start here</h4>
+<a href="overview.html">Overview and features</a>
+<a href="getting-started.html">Build, install and update</a>
+<h4>Using GallaOS</h4>
+<a href="roms-and-launcher.html">ROMs and launcher</a>
+<a href="emulation.html">Emulators, cores and BIOS</a>
+<a href="customization-and-connectivity.html">Customization and connectivity</a>
+<h4>Technical</h4>
+<a href="system-architecture.html">Boot and runtime architecture</a>
+<a href="troubleshooting-and-development.html">Troubleshooting and development</a></aside><main><article><h1>Troubleshooting and development</h1>
+<h2>Performance and logs</h2>
+<p>If RetroArch runs at a few fps, the renderer or audio is stalling, not the core. GallaOS launches it with: a sound card is picked and un-muted per launch (<code>galla-audio-prep</code>), plain GL through KMS, <code>nice -n -5</code>, and CPU/GPU governors pinned to <code>performance</code> while a game runs.</p>
+<p>After every game, <code>ROMS:/galla/retroarch-last.log</code> holds the DRM nodes, GPU/display <code>dmesg</code> lines, governors and clocks 8 s in, the chosen audio device, the generated input binds and RetroArch's <code>[GL]</code>/<code>[KMS]</code>/<code>[ALSA]</code> lines.</p>
+<ul>
+<li><code>Renderer: ... softpipe</code>/<code>llvmpipe</code>, or <code>no render node</code>: software GL. With no render node the kernel/DTB is at fault (Mali node, clocks, power). With a node, create <code>ROMS:/galla/env.sh</code> and try <code>export MESA_LOADER_DRIVER_OVERRIDE=kmsro</code>, then <code>panfrost</code>.</li>
+<li><code>[ALSA]</code> errors or underruns: test with <code>audio_enable = &quot;false&quot;</code> (or <code>audio_sync = &quot;false&quot;</code>) in <code>ROMS:/galla/retroarch-user.cfg</code>, which is appended over <code>retroarch.cfg</code>.</li>
+</ul>
+<p>Other per-device files in <code>ROMS:/galla/</code>: <code>env.sh</code>, <code>retroarch-user.cfg</code> (e.g. <code>input_joypad_driver = &quot;sdl2&quot;</code>), <code>serialpad.conf</code>, <code>asound.state</code>.</p>
+<h2>Input</h2>
+<p>Input handling is configured for the RG Rotate. <code>galla-input-cfg</code> works out RetroArch's joypad button numbers at launch from the pad's real key bitmap (driver <code>linuxraw</code>, kernel joydev) and <code>galla-session</code> appends them to the config. It handles D-pads reported as <code>BTN_DPAD_*</code>, as a hat (<code>ABS_HAT0X/Y</code>) or as arrow keys.</p>
+<p>The Rotate's buttons arrive over a UART, so <code>galla-serialpad</code> (<code>br2-external/package/drivers/galla-serialpad</code>, started by <code>S31galla-serialpad</code>) recreates the pad through <code>/dev/uinput</code> with the RG Rotate's 17-key layout. The kernel needs <code>CONFIG_INPUT_UINPUT</code> and <code>CONFIG_SERIAL_SPRD</code> (in <code>linux.fragment</code>) and the DT must enable the pad's UART.</p>
+<p><strong>The frame layout in <code>etc/galla/serialpad.conf</code> is an unverified placeholder</strong> (<code>AA 55 &lt;mask lo&gt; &lt;mask hi&gt; &lt;xor&gt;</code> on <code>/dev/ttyS1</code>, 115200). To match the real pad: run <code>galla-serialpad -c /etc/galla/serialpad.conf --dump</code>, press buttons, then put the corrected settings in <code>ROMS:/galla/serialpad.conf</code> and reboot. Test the parser on a PC with <code>br2-external/package/drivers/galla-serialpad/tests/run.sh</code>.</p>
+<h2>In-game menu</h2>
+<p><strong>Tap Menu</strong> during a game (press and release it on its own) to pause and slide a menu in from the left edge: <strong>Resume</strong>, <strong>Restart</strong>, <strong>Shader</strong>, <strong>Quit</strong>. D-pad Up/Down moves (hold to scroll), <strong>A</strong> or <strong>Start</strong> picks, <strong>B</strong> or <strong>Menu</strong> again resumes. A, Start and B act when you let go of them, so the game never sees the press that resumed it. The panel shows the same cleaned-up game name as the launcher (no <code>(USA)</code>/<code>[!]</code> tags). <strong>Shader</strong> switches to the next shader and keeps the menu up so you can see the change behind it. Quit ends the game and returns to the launcher.</p>
+<p>The daemon rescans for pads every few seconds, so the built-in pad is picked up even if a USB pad was already connected. It is a small daemon, <code>galla-gamemenu</code> (<code>package/galla/galla-gamemenu/src/galla-gamemenu.c</code>, started by <code>S33galla-gamemenu</code>). RetroArch here has no networking, so it is driven through the same stdin FIFO as the volume keys: <code>PAUSE_TOGGLE</code>, <code>RESET</code>, <code>SHADER_NEXT</code>, <code>QUIT</code>. The panel is a RetroArch image overlay with one screen per highlighted entry plus a hidden one, and RetroArch can only step to the <em>next</em> overlay, so moving the highlight up steps round the ring (a brief flicker of the other screens). It is not artwork: <code>galla-gamemenu --render &lt;dir&gt; [title]</code> draws it from the item table in <code>galla-gamemenu.c</code> (panel, game title, rows, selection bar, hint footer, in the launcher's pixel font) and <code>galla-session</code> runs that before every game. To change an entry, edit <code>ITEMS</code> and <code>menu_pick</code>; the screen count and navigation follow. Logic test: <code>package/galla/galla-gamemenu/tests/gamemenu-test.sh</code>.</p>
+<p>Holding Menu with another button still gives the hotkeys below, so Menu+Start, Menu+Select and the rest behave as before. To turn the panel off, add <code>input_overlay_enable = &quot;false&quot;</code> to <code>ROMS:/galla/retroarch-user.cfg</code>.</p>
+<p>Hotkeys while <strong>holding Menu</strong>: Start exit, Select RetroArch menu, R1/L1 save/load state, D-pad Right/Left state slot +1/-1, R2 fast-forward, X screenshot, A pause.</p>
+<h2>Known limits</h2>
+<ul>
+<li>Audio needs the AGDSP firmware (included) and a working mixer state. Save a working one with <code>alsactl store -f /mnt/ROMS/galla/asound.state</code>; it is restored on boot.</li>
+<li>RetroArch uses Mesa panfrost with a software fallback; the Mali path is untested on this kernel. The menu is CPU-rendered and unaffected, though fast scrolling can tear without vsync.</li>
+<li>Updates replace only the kernel/OS and DTB; U-Boot and the SPL are flashed by hand.</li>
+<li><code>xenon-ui/tests/run.sh</code> (PC screenshots of every screen) currently fails to build because its SDL stand-in lacks some newer calls.</li>
+</ul>
+<h2>Frontend source</h2>
+<p>The SDL2 launcher is maintained separately at https://github.com/GallaOS/GallaOS-Xenon.
+The Buildroot <code>xenon-ui</code> package fetches that repository's <code>main</code> branch during every clean
+package build, then compiles the launcher as part of the normal GallaOS image build.</p>
+<h2>License</h2>
+<p>GallaOS's own code (launcher, splash/watchdog, session scripts, Buildroot packages and configuration) is released under the <a href="../LICENSE">MIT License</a>.</p>
+<h2>Frontend source and tests</h2>
+<p>The launcher source lives in the separate <a href="https://github.com/GallaOS/GallaOS-Xenon">GallaOS-Xenon repository</a>, not in the GallaOS main source tree. The repository contains <code>src/xenon-ui.c</code>, generated pixel-font/icon headers, host-side SDL mocks and tests under <code>tests/</code>, and the pixel-asset generator under <code>tools/</code>.</p>
+<p>The GallaOS Buildroot <code>xenon-ui</code> package fetches and compiles the frontend as part of the normal system image build. Frontend-specific behavior should be checked against that repository; system services and device integration remain part of the GallaOS main repository.</p>
+<p>The built-in GLSL collection is maintained separately in <a href="https://github.com/GallaOS/GallaOS-Radon">GallaOS-Radon</a>. The <code>galla-shaders</code> Buildroot package fetches its <code>main</code> branch and installs the files under <code>/usr/share/galla/shaders</code>.</p>
+</article></main></div>
+<footer class="sf"><div class="sfi"><div class="sfb"><b>GALLA<i>OS</i></b><p>Minimal Buildroot-based Linux emulation firmware for the Anbernic RG Rotate.</p></div><div class="sfl"><a href="index.html">Docs</a><a href="../index.html#download">Download</a><a href="https://github.com/GallaOS/GallaOS">GitHub</a><a href="https://discord.gg/PmQeRvpGa">Discord</a></div><p class="sfn">GallaOS does not provide games, copyrighted content or BIOS files.</p></div></footer><script src="docs.js"></script></body></html>

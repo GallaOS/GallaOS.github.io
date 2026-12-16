@@ -27,7 +27,7 @@
       n = cur === "dark" ? "light" : "dark";
     r.dataset.theme = n;
     try {
-      localStorage.setItem("rgos-theme", n);
+      localStorage.setItem("gallaos-theme", n);
     } catch (e) {}
   };
   var on = d.querySelector("#sb a.on");

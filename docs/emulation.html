@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emulators, cores and BIOS · GallaOS Docs</title><meta name="description" content="Emulators, cores and BIOS for GallaOS on the Anbernic RG Rotate.">
+<link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("gallaos-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head>
+<body><nav class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><a class="brand" href="../index.html"><b>GALLA<i>OS</i></b></a><span class="crumb"><a href="index.html">Docs</a></span><a class="lk" href="../index.html#download">Download</a><button id="th" aria-label="Toggle theme">◐</button></nav><div id="bd"></div><div class="wrap"><aside id="sb" aria-label="Documentation"><h4>GallaOS</h4>
+<a href="index.html">Documentation home</a>
+<h4>Start here</h4>
+<a href="overview.html">Overview and features</a>
+<a href="getting-started.html">Build, install and update</a>
+<h4>Using GallaOS</h4>
+<a href="roms-and-launcher.html">ROMs and launcher</a>
+<a href="emulation.html">Emulators, cores and BIOS</a>
+<a href="customization-and-connectivity.html">Customization and connectivity</a>
+<h4>Technical</h4>
+<a href="system-architecture.html">Boot and runtime architecture</a>
+<a href="troubleshooting-and-development.html">Troubleshooting and development</a></aside><main><article><h1>Emulation</h1>
+<p>This document covers supported cores, standalone arcade emulators, BIOS files,
+core installation, and per-core configuration.</p>
+<h2>Cores</h2>
+<p>Libretro cores are in <code>br2-external/package/emulators/libretro/galla-core-&lt;name&gt;/</code>, listed in <code>package/emulators/libretro/galla-cores/Config.in</code>; shared build macros are in <code>br2-external/external.mk</code>.</p>
+<table>
+<thead>
+<tr>
+  <th>System</th>
+  <th>Extensions</th>
+  <th>Core</th>
+  <th>Package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Neo Geo Pocket (Color)</td>
+  <td><code>.ngp</code> <code>.ngc</code> <code>.ngpc</code> <code>.npc</code></td>
+  <td><code>mednafen_ngp_libretro.so</code></td>
+  <td><code>galla-core-ngp</code></td>
+</tr>
+<tr>
+  <td>NES / Famicom, Famicom Disk System</td>
+  <td><code>.nes</code> <code>.unf</code> <code>.unif</code> <code>.fds</code> <code>.qd</code></td>
+  <td><code>fceumm_libretro.so</code></td>
+  <td><code>galla-core-fceumm</code></td>
+</tr>
+<tr>
+  <td>Super Nintendo</td>
+  <td><code>.sfc</code> <code>.smc</code> <code>.swc</code> <code>.fig</code></td>
+  <td><code>snes9x_libretro.so</code></td>
+  <td><code>galla-core-snes9x</code></td>
+</tr>
+<tr>
+  <td>PC Engine / TurboGrafx-16, PC Engine CD</td>
+  <td><code>.pce</code> <code>.sgx</code> <code>.cue</code> <code>.chd</code></td>
+  <td><code>mednafen_pce_fast_libretro.so</code></td>
+  <td><code>galla-core-pce</code></td>
+</tr>
+<tr>
+  <td>Atari 2600</td>
+  <td><code>.a26</code> <code>.bin</code></td>
+  <td><code>stella2014_libretro.so</code></td>
+  <td><code>galla-core-stella</code></td>
+</tr>
+<tr>
+  <td>PICO-8 (FAKE-08)</td>
+  <td><code>.p8</code> <code>.png</code></td>
+  <td><code>fake08_libretro.so</code></td>
+  <td><code>galla-core-fake08</code></td>
+</tr>
+<tr>
+  <td>PlayStation</td>
+  <td><code>.cue</code> <code>.chd</code> <code>.pbp</code> <code>.iso</code> <code>.m3u</code></td>
+  <td><code>pcsx_rearmed_libretro.so</code></td>
+  <td><code>galla-core-pcsx-rearmed</code></td>
+</tr>
+<tr>
+  <td>Sega Saturn</td>
+  <td><code>.cue</code> <code>.chd</code> <code>.iso</code> <code>.ccd</code> <code>.mds</code> <code>.bin</code> <code>.m3u</code> <code>.zip</code></td>
+  <td><code>yabause_libretro.so</code></td>
+  <td><code>galla-core-yabause</code></td>
+</tr>
+<tr>
+  <td>Nintendo 64</td>
+  <td><code>.z64</code> <code>.n64</code> <code>.v64</code> <code>.zip</code></td>
+  <td><code>mupen64plus_next_libretro.so</code></td>
+  <td><code>galla-core-mupen64plus-next</code></td>
+</tr>
+<tr>
+  <td>Sega Dreamcast</td>
+  <td><code>.gdi</code> <code>.cdi</code> <code>.chd</code> <code>.cue</code> <code>.m3u</code></td>
+  <td><code>flycast_libretro.so</code></td>
+  <td><code>galla-core-flycast</code></td>
+</tr>
+<tr>
+  <td>Neo Geo AES / MVS</td>
+  <td><code>.neo</code></td>
+  <td><code>geolith_libretro.so</code></td>
+  <td><code>galla-core-geolith</code></td>
+</tr>
+<tr>
+  <td>Sega / Nintendo Triforce</td>
+  <td><code>.iso</code> <code>.gcm</code></td>
+  <td><code>dolphin_libretro.so</code></td>
+  <td><code>galla-core-dolphin</code></td>
+</tr>
+<tr>
+  <td>Sega Model 1, Model 2</td>
+  <td><code>.zip</code> <code>.7z</code></td>
+  <td><code>mame_libretro.so</code></td>
+  <td><code>galla-core-mame</code></td>
+</tr>
+<tr>
+  <td>Sega Model 3</td>
+  <td><code>.zip</code></td>
+  <td><code>supermodel_libretro.so</code></td>
+  <td><code>galla-core-supermodel</code></td>
+</tr>
+<tr>
+  <td>Game Boy / Color</td>
+  <td><code>.gb</code> <code>.gbc</code></td>
+  <td><code>gambatte_libretro.so</code></td>
+  <td><code>galla-core-gambatte</code></td>
+</tr>
+<tr>
+  <td>Game Boy Advance</td>
+  <td><code>.gba</code></td>
+  <td><code>mgba_libretro.so</code></td>
+  <td><code>galla-core-mgba</code></td>
+</tr>
+<tr>
+  <td>Mega Drive, Master System, Game Gear, SG-1000, Sega CD</td>
+  <td><code>.md</code> <code>.gen</code> <code>.smd</code> <code>.bin</code> <code>.sms</code> <code>.gg</code> <code>.sg</code> <code>.cue</code> <code>.chd</code> <code>.iso</code></td>
+  <td><code>genesis_plus_gx_libretro.so</code></td>
+  <td><code>galla-core-genesis-plus-gx</code></td>
+</tr>
+<tr>
+  <td>WonderSwan / Color</td>
+  <td><code>.ws</code> <code>.pc2</code> <code>.wsc</code></td>
+  <td><code>mednafen_wswan_libretro.so</code></td>
+  <td><code>galla-core-wswan</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>board/rg-rotate/runtime-config/cores.conf</code> is the single map the launcher and <code>galla-session</code> read, one system per line:
+<code>system folder name | menu name | tag | core | extensions</code>. The folder name is what the launcher matches against folders in a path.
+To add a system: copy a <code>galla-core-*</code> directory, source its <code>Config.in</code> from <code>galla-cores/Config.in</code>, set <code>BR2_PACKAGE_GALLA_CORE_&lt;NAME&gt;=y</code> in <code>galla_defconfig</code>, and add a line to <code>cores.conf</code>.</p>
+<p>The Core choice in the options menu lists every core named in <code>cores.conf</code>, whatever the system.
+Core source revisions are pinned in each <code>galla-core-*.mk</code>; bump the revision there to update a core. Yabause is software-rendered and Saturn performance varies substantially by game and device. PICO-8 cartridges go in <code>ROMS:/roms/pico8/</code> (or any folder named <code>pico8</code>); FAKE-08 supports <code>.p8</code> and cartridge <code>.png</code> files. FAKE-08 is a compatibility implementation, not the official PICO-8 runtime.
+Nintendo 64 uses Mupen64Plus-Next (GLideN64, GLES3 build, aarch64 dynarec); performance varies by game. The pad has no analog sticks, so for N64 cores the D-pad also drives the left stick; the C buttons default to the right stick and can be remapped in RetroArch's Quick Menu &gt; Controls. Core options are written once to <code>ROMS:/galla/n64-core-options.cfg</code> (edit from a PC; delete to restore the defaults). ParaLLEl N64 is offered in the Core Installer as an alternative; it must be a GLES (or GL-free) aarch64 build to load.
+Sega Dreamcast uses Flycast (upstream release, built with CMake <code>LIBRETRO=ON</code>, GLES 3 renderer, arm64 dynarec, no Vulkan). Put games in <code>ROMS:/roms/dreamcast/</code> (or any folder named <code>dreamcast</code>); <code>.gdi</code> and <code>.cdi</code> are recognised anywhere, while <code>.chd</code> / <code>.cue</code> need the folder because other CD systems share them. The <code>.bin</code> / <code>.raw</code> tracks next to a <code>.gdi</code> are hidden. As on N64 the D-pad also drives the left stick. Core options (640x480, threaded rendering, automatic frame skip, audio DSP off) are written once to <code>ROMS:/galla/dreamcast-core-options.cfg</code>. Naomi / Atomiswave arcade sets are not set up as a system.
+Neo Geo uses Geolith, which loads <code>.neo</code> files (one file per game, converted from MAME sets with the tools in the Geolith project), not MAME <code>.zip</code> sets; put them in <code>ROMS:/roms/neogeo/</code> (<code>.neo</code> is recognised anywhere). It needs <code>neogeo.zip</code> in <code>ROMS:/bios/</code>. Core options (MVS hardware) are written once to <code>ROMS:/galla/neogeo-core-options.cfg</code>; set <code>geolith_system_type</code> to <code>aes</code> or <code>uni</code> from a PC. Neo Geo CD discs (<code>.cue</code> / <code>.chd</code>) work if you set the Geolith core on them in the options menu and add <code>neocd.zip</code> / <code>neocdz.zip</code> to <code>bios</code>. FinalBurn Neo is offered in the Core Installer for <code>.zip</code> sets.</p>
+<h3>Sega / Nintendo Triforce (Dolphin core)</h3>
+<p>Triforce arcade games run in RetroArch with the <strong>Dolphin libretro core</strong> (<code>dolphin_libretro.so</code>, package <code>galla-core-dolphin</code>), which carries Triforce support and switches to Triforce mode by itself when it detects a Triforce game. Only Triforce is set up: there is no GameCube or Wii system. It is an ordinary core like the others: it lives in the root filesystem, uses RetroArch's controls, in-game menu, saves and states, and is listed under Configuration &gt; Emulators.</p>
+<ul>
+<li>Games go in <code>ROMS:/roms/triforce/</code> (the folder name is required: <code>.iso</code> is shared with other systems). Use one <strong>decrypted <code>.iso</code> per game</strong>, not MAME archives.</li>
+<li><strong>Firmware:</strong> Triforce needs <code>segaboot.gcm</code>, which you supply. Put it in <code>ROMS:/bios/</code> (or <code>ROMS:/bios/triforce/</code>); it is copied to the core's user folder, <code>ROMS:/galla/saves/dolphin-emu/User/Triforce/</code>, the first time a Triforce game starts. A copy already there is kept. If you used the old standalone Dolphin, the copy in <code>ROMS:/galla/dolphin/Triforce/</code> is picked up the same way.</li>
+<li><strong>Dolphin's data:</strong> the core needs Dolphin's <code>Sys</code> folder. It ships inside the root filesystem (<code>/usr/share/galla/dolphin-emu/Sys</code>) and <code>galla-session</code> points the core's system directory at it for Triforce launches, so nothing has to be copied to <code>ROMS:/bios</code>.</li>
+<li><strong>Pad:</strong> map the Triforce controls (Coin, Service, Test) with RetroArch's own controls menu (in-game menu, or Applications &gt; RetroArch). There is no separate Dolphin Setup any more. The D-pad also drives the left analog stick, as for N64 and Dreamcast.</li>
+<li><strong>Core options:</strong> a profile is written once to <code>ROMS:/galla/triforce-core-options.cfg</code> (hardware renderer, native resolution, <strong>separate CPU thread off</strong>: on aarch64 the core's default of the ARM64 JIT plus a separate CPU thread is reported to hang on start). Edit it from a PC, or use Configuration &gt; Emulators. Delete it to get the defaults back. RetroArch is pinned to the two fast cores for this core, like Dreamcast.</li>
+<li>The Mali-G52 and two Cortex-A75 cores are well below what Dolphin is normally run on: some games may not reach full speed.</li>
+<li><strong>Upgrading from the standalone Dolphin:</strong> <code>ROMS:/galla/dolphin.sqfs</code> is deleted by the next update, the Dolphin Setup entry in Applications is removed, and a game or folder that had Dolphin picked as its core now uses this core. The old <code>ROMS:/galla/dolphin/</code> folder is no longer used and can be deleted.</li>
+</ul>
+<h3>Sega Model 1 / 2 / 3 (MAME and Supermodel)</h3>
+<p>Sega Model 1 and 2 run in the <strong>MAME libretro core</strong> (<code>mame_libretro.so</code>, package <code>galla-core-mame</code>); Model 3 runs in the <strong>Supermodel libretro core</strong> (<code>supermodel_libretro.so</code>, package <code>galla-core-supermodel</code>). Both are launched by RetroArch like every other system, so save states, shaders, the quit combo and the volume keys work as usual. They replace the old standalone Keisho emulator.</p>
+<ul>
+<li><strong>Games</strong> are MAME-format <code>.zip</code> sets in <code>ROMS:/roms/model1/</code>, <code>model2/</code> and <code>model3/</code>. Leave them zipped and un-renamed. For Model 1 and 2, a game's parent set and the BIOS set go in the same folder as the game. Model 3 needs no BIOS: everything is in the game's zips.</li>
+<li><strong>MAME core:</strong> current MAME (libretro/mame) built with only <code>src/mame/sega/model1.cpp</code> and <code>model2.cpp</code> (the <code>SOURCES=</code> filter), so it is small and quick to build. It is software rendered, and it needs a recent ROM set (the same era as the pinned MAME), so an old set can report missing or bad files. Model 2 is heavy: some games will not reach full speed on the two Cortex-A75 cores.</li>
+<li><strong>Supermodel core:</strong> GLES 3 (New3D renderer). <code>galla-session</code> gives it a system folder in <code>/run/galla</code> that links to <code>supermodel/Config/Games.xml</code> (its ROM database, shipped at <code>/usr/share/galla/supermodel</code>). A profile is written once to <code>ROMS:/galla/model3-core-options.cfg</code>: the <strong>ARM64 PowerPC recompiler on</strong> (it is marked experimental upstream, but the interpreter is far too slow here; turn it off in Configuration &gt; Emulators if a game misbehaves) and native 496x384. Delete the file to get the defaults back.</li>
+<li>RetroArch is pinned to the two fast Cortex-A75 cores for both cores, and the D-pad also drives the left stick (like N64 and Dreamcast), so driving games can steer.</li>
+<li><strong>Upgrading from Keisho:</strong> a <code>ROMS:/galla/keisho.sqfs</code> on the card is deleted by the next update, the <em>Keisho Setup</em> entry in Applications is removed, and a game or folder that had Keisho picked as its Core uses the system's default core instead. The old <code>ROMS:/galla/keisho/</code> folder (settings, NVRAM, save states) is no longer used and can be deleted; Keisho's NVRAM and states do not carry over to the new cores.</li>
+</ul>
+</article></main></div>
+<footer class="sf"><div class="sfi"><div class="sfb"><b>GALLA<i>OS</i></b><p>Minimal Buildroot-based Linux emulation firmware for the Anbernic RG Rotate.</p></div><div class="sfl"><a href="index.html">Docs</a><a href="../index.html#download">Download</a><a href="https://github.com/GallaOS/GallaOS">GitHub</a><a href="https://discord.gg/PmQeRvpGa">Discord</a></div><p class="sfn">GallaOS does not provide games, copyrighted content or BIOS files.</p></div></footer><script src="docs.js"></script></body></html>

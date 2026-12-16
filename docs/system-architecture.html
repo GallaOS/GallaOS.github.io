@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boot and runtime architecture · GallaOS Docs</title><meta name="description" content="Boot and runtime architecture for GallaOS on the Anbernic RG Rotate.">
+<link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("gallaos-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head>
+<body><nav class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><a class="brand" href="../index.html"><b>GALLA<i>OS</i></b></a><span class="crumb"><a href="index.html">Docs</a></span><a class="lk" href="../index.html#download">Download</a><button id="th" aria-label="Toggle theme">◐</button></nav><div id="bd"></div><div class="wrap"><aside id="sb" aria-label="Documentation"><h4>GallaOS</h4>
+<a href="index.html">Documentation home</a>
+<h4>Start here</h4>
+<a href="overview.html">Overview and features</a>
+<a href="getting-started.html">Build, install and update</a>
+<h4>Using GallaOS</h4>
+<a href="roms-and-launcher.html">ROMs and launcher</a>
+<a href="emulation.html">Emulators, cores and BIOS</a>
+<a href="customization-and-connectivity.html">Customization and connectivity</a>
+<h4>Technical</h4>
+<a href="system-architecture.html">Boot and runtime architecture</a>
+<a href="troubleshooting-and-development.html">Troubleshooting and development</a></aside><main><article><h1>System architecture</h1>
+<p>These notes describe the boot sequence and how large runtime components are kept
+off the kernel initramfs.</p>
+<h2>How it boots</h2>
+<ol>
+<li><p>The kernel boots with the OS as an initramfs embedded in <code>Image</code>.</p>
+</li>
+<li><p><code>/etc/inittab</code> starts <code>galla-display</code> (paints the boot logo once <code>/dev/fb0</code> exists), <code>galla-watchdog</code> (pauses itself during a sleep) and <code>galla-power</code> (the power button; see <a href="customization-and-connectivity.html#sleep-power-button">Sleep</a>).</p>
+</li>
+<li><p><code>S30galla-roms</code> finds the SD card (the disk whose GPT has a partition named <code>GALLA</code>). On first boot it creates and formats a <code>ROMS</code> partition (FAT32) and these folders:</p>
+<pre><code>ROMS:/roms                      (your games, any layout)
+ROMS:/artwork                   (cover art: same layout as roms/, &lt;rom name&gt;.png)
+ROMS:/bios                      (BIOS / boot ROMs)
+ROMS:/galla/{saves,states,covers,apps}
+</code></pre>
+<p>Later boots just mount it.</p>
+</li>
+<li><p><code>S35galla-update</code> applies <code>ROMS:/update/update.tar</code> if present (boot files, then the <code>GALLASYS</code> OS image via <code>galla-apply-rootfs</code>), then reboots.</p>
+</li>
+<li><p><code>galla-session</code> runs the launcher <code>xenon-ui</code>. Picking a game starts RetroArch with that game's core; <strong>Menu + Select</strong> returns to the launcher.</p>
+</li>
+</ol>
+<h3>Keeping the kernel Image small</h3>
+<p>The whole OS is an initramfs inside the kernel <code>Image</code>, and U-Boot loads that entire <code>Image</code> into RAM. <strong>Every libretro core is moved out of the initramfs at build time</strong> (<code>board/rg-rotate/offload-cores.sh</code>, a Buildroot finalize hook); no cores are embedded in the kernel <code>Image</code>. All cores are shipped on the writable <code>ROMS</code> partition under <code>ROMS:/galla/cores/</code>. RetroArch itself and its emulator configuration catalogs (<code>retroarch.cfg</code>, <code>cores.conf</code>, <code>coreopts.conf</code>) are also offloaded into <code>ROMS:/galla/runtime/</code> and <code>ROMS:/galla/config/</code>; only a runtime symlink remains at <code>/usr/bin/retroarch</code> after ROMS mounts.</p>
+<ul>
+<li><code>scripts/make-sdcard.sh</code> stages them temporarily in the boot image; first boot migrates them into <code>ROMS:/galla/cores/</code>.</li>
+<li><code>scripts/make-update.sh</code> puts them in <code>update.tar</code> as <code>cores.tar</code>; the on-device updater installs them directly into <code>ROMS:/galla/cores/</code>, checking ROMS free space before writing.</li>
+<li>At boot <code>S30galla-roms</code> mounts the boot partition temporarily read-write, migrates the staged assets into <code>ROMS:/galla/</code>, removes the staging copy, then remounts the boot partition read-only. <code>galla-coreinst</code> and the launcher load every offloaded core from <code>ROMS:/galla/cores</code>.</li>
+</ul>
+<p>So adding a core needs no extra step: add its package and <code>cores.conf</code> line as described above and it lands in <code>ROMS:/galla/cores</code> automatically. <code>builtin-cores.txt</code> is intentionally empty; do not add core names there unless you explicitly want a core embedded in the kernel. After removing a core package, delete <code>out/images/galla/cores/</code> so the stale file is not shipped. <code>make-sdcard.sh</code> prints the <code>Image</code> size on every build.</p>
+<h3>Runtime payload offloading</h3>
+<p>RetroArch and the emulator configuration catalogs are not embedded in the kernel initramfs. The Buildroot finalize hook <code>board/rg-rotate/offload-runtime.sh</code> moves the RetroArch executable and stages <code>retroarch.cfg</code>, <code>cores.conf</code>, and <code>coreopts.conf</code> from <code>board/rg-rotate/runtime-config/</code> into <code>output/images/galla/runtime/</code>. These runtime-only files are deliberately outside the rootfs overlay, so they are never copied into the initramfs. <code>make-sdcard.sh</code> stages this payload on the GALLA boot partition for first boot; <code>S30galla-roms</code> migrates it to <code>ROMS:/galla/runtime/</code> and <code>ROMS:/galla/config/</code>, then creates <code>/usr/bin/retroarch</code> as a symlink to the ROMS copy. The UI and core installer read the configuration catalogs directly from ROMS. Updates carry the same files in <code>runtime.tar</code>. Shared runtime libraries remain in the base system so RetroArch can start reliably and other system tools retain their dependencies.</p>
+</article></main></div>
+<footer class="sf"><div class="sfi"><div class="sfb"><b>GALLA<i>OS</i></b><p>Minimal Buildroot-based Linux emulation firmware for the Anbernic RG Rotate.</p></div><div class="sfl"><a href="index.html">Docs</a><a href="../index.html#download">Download</a><a href="https://github.com/GallaOS/GallaOS">GitHub</a><a href="https://discord.gg/PmQeRvpGa">Discord</a></div><p class="sfn">GallaOS does not provide games, copyrighted content or BIOS files.</p></div></footer><script src="docs.js"></script></body></html>

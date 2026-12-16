@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROMs and launcher · GallaOS Docs</title><meta name="description" content="ROMs and launcher for GallaOS on the Anbernic RG Rotate.">
+<link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("gallaos-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head>
+<body><nav class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><a class="brand" href="../index.html"><b>GALLA<i>OS</i></b></a><span class="crumb"><a href="index.html">Docs</a></span><a class="lk" href="../index.html#download">Download</a><button id="th" aria-label="Toggle theme">◐</button></nav><div id="bd"></div><div class="wrap"><aside id="sb" aria-label="Documentation"><h4>GallaOS</h4>
+<a href="index.html">Documentation home</a>
+<h4>Start here</h4>
+<a href="overview.html">Overview and features</a>
+<a href="getting-started.html">Build, install and update</a>
+<h4>Using GallaOS</h4>
+<a href="roms-and-launcher.html">ROMs and launcher</a>
+<a href="emulation.html">Emulators, cores and BIOS</a>
+<a href="customization-and-connectivity.html">Customization and connectivity</a>
+<h4>Technical</h4>
+<a href="system-architecture.html">Boot and runtime architecture</a>
+<a href="troubleshooting-and-development.html">Troubleshooting and development</a></aside><main><article><h1>ROMs and launcher</h1>
+<h2>ROMs</h2>
+<p>Copy games to <code>ROMS:/roms/</code> from a PC. Put them in the root, in a folder, or in folders inside folders; every level is scanned.</p>
+<ul>
+<li><strong>System</strong> is guessed from a folder in the path named after a system (<code>gba</code>, <code>GBA</code>, ...), otherwise from the file extension. A <code>.zip</code> fits every system, so a <code>.zip</code> outside a system folder (or any file nobody recognises) lands under <strong>Unknown</strong> until you set a system or core on it.</li>
+<li>A <code>.bin</code> next to a <code>.cue</code> is treated as a CD track and hidden. Sega CD games: <code>.cue</code> (+ <code>.bin</code> tracks), <code>.chd</code> or <code>.iso</code>.</li>
+<li><strong>Options menu:</strong> press <strong>Select</strong> on a game or folder in the launcher for <strong>Rename</strong>, <strong>System</strong>, <strong>Core</strong> and <strong>Reset</strong>. A system or core set on a folder applies to everything inside it, unless a deeper folder or the game has its own. Setting a system on an item also drops a core inherited from a parent.</li>
+<li>Choices are saved by path in <code>ROMS:/galla/overrides</code> (tab-separated: path, name, system, core), so ROM files are never modified. Moving or renaming a file on the card loses its overrides.</li>
+</ul>
+<h2>Launcher</h2>
+<p>Xenon is the pixel-art SDL2 frontend, maintained in the separate <a href="https://github.com/GallaOS/GallaOS-Xenon">Xenon frontend repository</a>. The interface is drawn with SDL's software renderer on a logical 240x240 canvas and integer-scaled for the display. It normally presents directly to <code>/dev/fb0</code>; if framebuffer access is unavailable, it falls back to an SDL texture. Set <code>XENON_UI_VIDEO=sdl</code> to force that fallback. The pixel font and icon artwork are compiled into the frontend.</p>
+<table>
+<thead>
+<tr>
+  <th>Tile</th>
+  <th>Opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Games</td>
+  <td>The folders in the root of <code>ROMS:/roms/</code>, then any games sitting there. Open a folder to browse into it; B goes up one level</td>
+</tr>
+<tr>
+  <td>Collection</td>
+  <td>favourites</td>
+</tr>
+<tr>
+  <td>History</td>
+  <td>recently played</td>
+</tr>
+<tr>
+  <td>Applications</td>
+  <td><strong>Core Installer</strong>, <strong>RetroArch</strong> (its own menu, no game loaded; Quit RetroArch returns here), then <code>ROMS:/galla/apps/*.sh</code> scripts, including <strong>Galla Xplorer</strong> (see <a href="#apps">Apps</a>)</td>
+</tr>
+<tr>
+  <td>Information</td>
+  <td>Activity Tracker, Screenshots, Storage Space, Input Tester, Device Details, BIOS Files, Credits, Reload Frontend, Third Party</td>
+</tr>
+<tr>
+  <td>Configuration</td>
+  <td>General Settings, Customisation, Connectivity, Bluetooth, Emulators, Power, Storage, Backup, and Check for updates</td>
+</tr>
+<tr>
+  <td>Reboot / Shutdown</td>
+  <td>confirmation dialog</td>
+</tr>
+</tbody>
+</table>
+<p>Controls: D-pad moves, <strong>A</strong> selects/opens, <strong>B</strong> goes back (up one folder when browsing), <strong>X</strong> toggles favourite, <strong>Select</strong> opens the options menu for the highlighted game or folder. In the rename keyboard: A types, X deletes, Select toggles shift, Start saves, B cancels.</p>
+<p><strong>Configuration pages:</strong></p>
+<ul>
+<li><strong>General Settings:</strong> Timezone, Clock format, Battery percentage, Hide empty systems, Game list sort, Brightness, Volume, Screen timeout, Show FPS.</li>
+<li><strong>Customisation:</strong> Color scheme (Crimson, Orange, Gold, Green, Teal, Blue, Purple, Pink, Mono), Font size, List density, Artwork (Pixelated or Full resolution), Game sort, Shader, and Boot logo (Default or Custom).</li>
+<li><strong>Connectivity:</strong> Wi-Fi network controls; see <a href="customization-and-connectivity.html#wi-fi">Wi-Fi</a>.</li>
+<li><strong>Bluetooth:</strong> enable/disable Bluetooth, view paired devices, connect/disconnect, forget devices, and scan/pair new devices.</li>
+<li><strong>Scraper:</strong> source (SteamGridDB, Libretro or LaunchBox), SteamGridDB API key, which systems to scrape and a Start scraping button that downloads cover art into <code>ROMS:/artwork/</code>; see <a href="customization-and-connectivity.html#scraper-artwork">Scraper</a>.</li>
+<li><strong>Emulators:</strong> one row per system with the core it runs; see <a href="emulation.html#core-settings">Core settings</a>.</li>
+<li><strong>Power:</strong> <strong>Power button</strong>, Sleep (default) or Off; <strong>Auto-sleep after idle</strong>, Never (default) or 1 / 2 / 5 / 10 / 15 / 30 minutes; see <a href="customization-and-connectivity.html#sleep-power-button">Sleep</a>.</li>
+<li><strong>Storage, Backup:</strong> these sections are present in the frontend navigation; their actual actions depend on the GallaOS system-side implementation.</li>
+<li><strong>Check for updates:</strong> see <a href="getting-started.html#updating">Updating</a>.</li>
+</ul>
+<p>Optional cover art: put it in <code>ROMS:/artwork/</code> using the same path as the ROM, with <code>.png</code> (or <code>.jpg</code>/<code>.jpeg</code>) added after the full ROM file name, extension included. The Customisation &gt; Artwork setting switches between Pixelated (scaled to the launcher's logical canvas) and Full resolution presentation. For example <code>ROMS:/roms/gb/gigidy/mario.gb</code> gets <code>ROMS:/artwork/gb/gigidy/mario.gb.png</code>. Because the ROM's own extension is kept, <code>mario.gb</code>, <code>mario.nes</code> and <code>mario.sfc</code> in the same folder can each have their own art. It is shown beside the selected game. The older flat <code>ROMS:/galla/covers/&lt;rom file name without extension&gt;.png</code> still works as a fallback; games without art get a generated card. Favourites, history, play counts, settings and overrides live in <code>ROMS:/galla/</code>.</p>
+<p>Font and icon art are maintained in the separate frontend repository. Edit <code>tools/gen-pixel-assets.py</code> there and run it to regenerate <code>src/xenon-pixel.h</code>.</p>
+<h2>Apps</h2>
+<p>Extra apps live in the separate <a href="https://github.com/GallaOS/GallaOS-Argon">GallaOS-Argon repository</a>, each in its own folder. Buildroot clones the <code>main</code> branch and builds them into the image (<code>BR2_PACKAGE_GALLA_XPLORER=y</code> in <code>galla_defconfig</code>). Each app installs its binary under <code>/usr/bin</code> and a launcher script under <code>/usr/share/galla/apps/</code>; at boot <code>S30galla-roms</code> copies any launcher that is not on the card yet into <code>ROMS:/galla/apps/</code>, so it shows up under <strong>Applications</strong>. An existing launcher on the card is never overwritten, so your edits survive; delete it to get the shipped one back.</p>
+<p><strong>Galla Xplorer</strong> is a file explorer for the GALLA and ROMS partitions: browse, view text files, copy, cut, paste, delete, rename, make folders, mark several files, and open or extract <code>.zip</code> files. Buttons: D-pad moves, <strong>A</strong> opens, <strong>B</strong> goes up a folder, <strong>Y</strong> marks, <strong>X</strong> opens the action menu, <strong>Start</strong> selects all. GALLA is mounted read-only; the first change there asks for confirmation, unlocks it, and locks it again when you leave the drive list. Settings are kept in <code>ROMS:/galla/xplorer.cfg</code>.</p>
+<h2>Core loader (RetroArch or Gallium)</h2>
+<p><strong>Configuration &gt; Emulators</strong> starts with a <strong>Core loader</strong> row; Left/Right (or A) switches it between <strong>RetroArch</strong> (default) and <strong>Gallium</strong>. The choice is saved as one word (<code>retroarch</code> or <code>gallium</code>) in <code>ROMS:/galla/loader</code>, and <code>galla-session</code> reads it at every launch.</p>
+<p>Gallium is GallaOS' own small libretro loader, kept in the separate <a href="https://github.com/GallaOS/GallaOS-Gallium">GallaOS-Gallium repository</a> (package <code>gallium</code>, binary <code>/usr/bin/gallium</code>). It runs the same cores with SDL2 video, ALSA audio and the same button map, keeps the same <code>.srm</code> saves in <code>ROMS:/galla/saves</code>, and applies the core settings chosen under Emulators. It has no menu, shaders, overlays, save states or in-game side menu; <strong>Menu + Select</strong> returns to the launcher. Cores that need a GL context (Nintendo 64, Dolphin, Flycast, ...) and zipped content for cores that want a plain file make Gallium exit with status 3, and that game starts in RetroArch instead, so the switch is safe to leave on. Gallium's log is <code>ROMS:/galla/gallium-last.log</code>.</p>
+</article></main></div>
+<footer class="sf"><div class="sfi"><div class="sfb"><b>GALLA<i>OS</i></b><p>Minimal Buildroot-based Linux emulation firmware for the Anbernic RG Rotate.</p></div><div class="sfl"><a href="index.html">Docs</a><a href="../index.html#download">Download</a><a href="https://github.com/GallaOS/GallaOS">GitHub</a><a href="https://discord.gg/PmQeRvpGa">Discord</a></div><p class="sfn">GallaOS does not provide games, copyrighted content or BIOS files.</p></div></footer><script src="docs.js"></script></body></html>

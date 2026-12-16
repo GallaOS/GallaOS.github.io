@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Customization and connectivity · GallaOS Docs</title><meta name="description" content="Customization and connectivity for GallaOS on the Anbernic RG Rotate.">
+<link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("gallaos-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script></head>
+<body><nav class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><a class="brand" href="../index.html"><b>GALLA<i>OS</i></b></a><span class="crumb"><a href="index.html">Docs</a></span><a class="lk" href="../index.html#download">Download</a><button id="th" aria-label="Toggle theme">◐</button></nav><div id="bd"></div><div class="wrap"><aside id="sb" aria-label="Documentation"><h4>GallaOS</h4>
+<a href="index.html">Documentation home</a>
+<h4>Start here</h4>
+<a href="overview.html">Overview and features</a>
+<a href="getting-started.html">Build, install and update</a>
+<h4>Using GallaOS</h4>
+<a href="roms-and-launcher.html">ROMs and launcher</a>
+<a href="emulation.html">Emulators, cores and BIOS</a>
+<a href="customization-and-connectivity.html">Customization and connectivity</a>
+<h4>Technical</h4>
+<a href="system-architecture.html">Boot and runtime architecture</a>
+<a href="troubleshooting-and-development.html">Troubleshooting and development</a></aside><main><article><h1>Customization and connectivity</h1>
+<h2>Frontend appearance</h2>
+<p>The frontend's <strong>Configuration &gt; Customisation</strong> page includes:</p>
+<ul>
+<li><strong>Color scheme:</strong> Crimson, Orange, Gold, Green, Teal, Blue, Purple, Pink, or Mono.</li>
+<li><strong>Font size:</strong> Normal or Large.</li>
+<li><strong>List density:</strong> Comfortable or Compact.</li>
+<li><strong>Artwork:</strong> Pixelated or Full resolution cover-art presentation.</li>
+<li><strong>Game sort:</strong> A-Z, Most played, Recently played, or Favourites first.</li>
+<li><strong>Shader</strong> and <strong>Boot logo</strong>.</li>
+</ul>
+<p>The <strong>Configuration &gt; General Settings</strong> page includes timezone, 12-/24-hour clock, battery percentage, hiding empty systems, game-list sort, brightness, volume, screen timeout, and the Show FPS toggle. Brightness is shown as unavailable when the device does not expose a supported control.</p>
+<h2>Shaders</h2>
+<p>Pick one under <strong>Configuration &gt; Customisation &gt; Shader</strong> (Left/Right or A), or cycle them from the in-game menu. Built in: Off, LCD grid, LCD 3x and DMG (Game Boy).</p>
+<p>Shaders are found automatically, with nothing to register:</p>
+<ul>
+<li><strong>On the SD card:</strong> drop a single-pass <code>.glsl</code>, plus any files it uses, into <code>ROMS:/galla/shaders/</code>. A bare <code>.glsl</code> gets a single-pass preset generated for it. A card shader with the same name as a built-in one replaces it.</li>
+<li><strong>In the source tree:</strong> put the same files in <code>the [GallaOS-Radon repository](https://github.com/GallaOS/GallaOS-Radon)</code>.</li>
+</ul>
+<p>The menu name is the file name (<code>my-shader.glsl</code> shows as &quot;My shader&quot;). To set a nicer one, put <code>// galla-name: My Shader</code> in the first lines of the <code>.glsl</code>. Shaders must be GLSL ES 1.00 (see <code>lcd-grid.glsl</code> for the layout). They apply to hardware-rendered cores (N64, Dreamcast) too, because RetroArch is built with GLES3 support (<code>--enable-opengles3</code>). The built-in files are installed from the standalone GallaOS-Radon repository to <code>/usr/share/galla/shaders</code>. At game start <code>galla-session</code> copies both folders into <code>/run/galla/shaders</code>, which RetroArch cycles through.</p>
+<h2>Boot logo</h2>
+<p><code>galla-display</code> draws the default logo (the launcher's red/black gradient with <strong>GALLA</strong>). It follows the <strong>Color scheme</strong> chosen in Settings &gt; Customisation: the first paint is always the original crimson (the SD card is not mounted yet), then once the card is up <code>S30galla-roms</code> runs <code>galla-display theme</code>, which repaints the logo in the saved scheme; the update progress bar uses the scheme too. A custom picture or a <code>bootlogo.ppm</code> shipped in the overlay is shown as is, never recolored. To use your own, add a binary PPM (<code>P6</code>, 8-bit, ideally 240x240 or 720x720, under ~1.7 MB) at <code>br2-external/board/rg-rotate/overlay/usr/share/galla/bootlogo.ppm</code>. Keep the bottom edge free for the update progress bar. Preview the default with <code>br2-external/package/galla/galla-display/tests/preview.sh &lt;outdir&gt;</code>.</p>
+<h2>Wi-Fi</h2>
+<p><strong>Configuration &gt; Connectivity</strong> has the Wi-Fi controls: <strong>Wi-Fi</strong> (on/off, remembered across boots), <strong>Network</strong> and <strong>IP address</strong> (live status), <strong>Join network</strong> (scans, pick a network with A, type the password on the on-screen keyboard; X rescans) <strong>Forget network</strong> and <strong>Test connection</strong>. Open networks join without a password. In the password keyboard Select = shift, <strong>Y = symbols page</strong>, X = delete, Start = join.</p>
+<p>It is a thin layer over <code>wpa_supplicant</code> + <code>udhcpc</code>, driven by <code>/usr/bin/galla-wifi</code> (<code>status|on|off|scan|connect|forget|test</code>) and started at boot by <code>S36galla-wifi</code>. The saved network and the on/off flag live on the card in <code>ROMS:/galla/wpa_supplicant.conf</code> and <code>ROMS:/galla/wifi</code>. The interface is assumed to be <code>wlan0</code>; it needs the Unisoc WCN Wi-Fi driver from the kernel tree plus the firmware already in the overlay (<code>wcnmodem.bin</code>, <code>sprd/wifi_board_config*.ini</code>). <strong>Test connection</strong> (<code>galla-wifi test</code>) checks the link in three steps and reports the first one that fails: the router (gateway ping), the internet (ping 1.1.1.1, then 8.8.8.8) and DNS (resolving github.com). Exit codes: 0 ok, 1 Wi-Fi off, 2 not connected, 3 router unreachable, 4 no internet, 5 DNS failed. If the driver does not create <code>wlan0</code> the page shows &quot;No chip found&quot;.</p>
+<h3>Bluetooth</h3>
+<p>Configuration &gt; Bluetooth has an on/off switch, the connected device, <strong>Paired devices</strong> (A connects / disconnects, X forgets) and <strong>Add device</strong> (scans for a few seconds, A pairs; no PIN, so game pads, most keyboards and mice). It is a thin layer over BlueZ, driven by <code>/usr/bin/galla-bluetooth</code> (<code>status|on|off|boot|restore|save|scan|list|pair|connect|disconnect|forget</code>) and started at boot by <code>S37galla-bluetooth</code>. The on/off flag is <code>ROMS:/galla/bluetooth</code> and the pairings are kept in <code>ROMS:/galla/bluetooth.tar</code> (FAT cannot hold BlueZ's <code>AA:BB:...</code> folder names). The kernel tree's Unisoc WCN Bluetooth driver must register <code>hci0</code>; if the chip is a UART instead, put the <code>hciattach</code> arguments in <code>ROMS:/galla/bt-hciattach</code>. With no adapter the page shows &quot;No adapter found&quot;.</p>
+<h2>Bluetooth</h2>
+<p>The frontend exposes Bluetooth under <strong>Configuration &gt; Bluetooth</strong>. It provides an on/off control, connected-device status, a <strong>Paired Devices</strong> list (A connects or disconnects; X forgets), and <strong>Add Device</strong> to scan and pair nearby devices. Pairing is intended for devices that do not require a PIN, such as many gamepads, keyboards, and mice.</p>
+<p>The frontend calls <code>/usr/bin/galla-bluetooth</code>; the system-side service and BlueZ configuration must be present for these controls to work. Pairing runs a temporary <code>NoInputNoOutput</code> agent in the same <code>bluetoothctl</code> session as the pair request, which supports Just Works devices without a PIN prompt. Bluetooth service and BlueZ command diagnostics are written to <code>ROMS:/logs/bluetooth.log</code>. The on/off flag and saved pairing data are stored on the ROMS partition as described by the GallaOS runtime implementation.</p>
+<h2>Play time</h2>
+<p><strong>Information &gt; Activity Tracker</strong> shows each game's play count and total play time, with the total for all games on the first row. Time is recorded in <code>ROMS:/galla/playtime</code> when you exit a game; sessions under 10 seconds are ignored, and a session ended by powering off from inside the game is not counted.</p>
+<h2>Scraper (artwork)</h2>
+<p><strong>Configuration &gt; Scraper</strong> downloads cover art for your games:</p>
+<ul>
+<li><strong>Source:</strong> Left/Right or A switches between <strong>SteamGridDB</strong>, <strong>Libretro</strong> and <strong>LaunchBox</strong>.</li>
+<li><strong>LaunchBox box art:</strong> the 3D box is used first, and the front cover only when there is no 3D box. Games that already have art are skipped, so add <code>overwrite=1</code> to replace existing covers.</li>
+<li><strong>SteamGridDB key:</strong> (SteamGridDB only) press A and type your API key on the on-screen keyboard (create one under <em>Preferences &gt; API</em> on steamgriddb.com). Libretro and LaunchBox need no key or account.</li>
+<li><strong>Systems:</strong> A opens a list; A toggles <strong>All systems</strong> or individual systems.</li>
+<li><strong>Start scraping:</strong> needs Wi-Fi (see above). It runs in the background, the page shows progress, and the same row turns into <strong>Stop scraping</strong>. Games that already have art are skipped.</li>
+</ul>
+<p>Everything is stored in <code>ROMS:/galla/scraper.cfg</code>. Art is saved to <code>ROMS:/artwork/&lt;same path as the ROM&gt;.png</code>, e.g. <code>ROMS:/roms/n64/Super Mario 64.z64</code> gets <code>ROMS:/artwork/n64/Super Mario 64.z64.png</code>.</p>
+<p>The work is done by <code>/usr/bin/galla-scraper</code> (<code>run|status</code>; needs <code>curl</code>, <code>jq</code> and <code>unzip</code>, all in the image).</p>
+<ul>
+<li><p><strong>LaunchBox:</strong> the first run downloads the <a href="https://gamesdb.launchbox-app.com/">LaunchBox Games Database</a> (about 110 MB) and builds an index in <code>ROMS:/galla/launchbox/</code>, reused for 7 days. Games are matched by title or alternate title. Arcade-style file names such as <code>sfa2.zip</code> need Select &gt; Rename first.</p>
+</li>
+<li><p><strong>SteamGridDB:</strong> each game is searched by its cleaned file name (or the name from Select &gt; Rename) and the best-scored grid is saved, PNG preferred. SteamGridDB has no dedicated &quot;3D box&quot; category, so the result is whatever the community uploaded. Optional hand-added lines in <code>scraper.cfg</code>: <code>styles=alternate,material</code>, <code>dimensions=600x900,512x512</code>, <code>overwrite=1</code>.</p>
+</li>
+<li><p><strong>Libretro</strong> (<code>thumbnails.libretro.com</code>): flat 2D box art, matched by exact No-Intro file name. The ROM's own name is tried first, then the cleaned name with a region tag (USA, Europe, World, Japan ...). Games whose names do not match are counted as not found. Systems without a libretro folder (arcade, PICO-8 ...) are skipped.</p>
+</li>
+</ul>
+<h2>Sleep (power button)</h2>
+<p>A tap on the power button puts the device to sleep and the next tap wakes it, with the game or launcher exactly where it was (like suspend on the Steam Deck). Shutdown and Reboot stay in the launcher's main menu. <strong>Configuration &gt; Power &gt; Power button</strong> switches the button to Off (it then does nothing); the setting is the file <code>ROMS:/galla/powerbtn</code> (<code>Sleep</code> or <code>Off</code>) and applies at once.</p>
+<p><strong>Auto-sleep after idle.</strong> <strong>Configuration &gt; Power &gt; Auto-sleep after idle</strong> (Never, 1, 2, 5, 10, 15 or 30 minutes; Never by default) puts the device to sleep by itself, with the same sequence as a power tap, once no button has been pressed for that long, in the launcher or inside a game. <code>galla-power</code> watches every input device that can send keys (built-in buttons and Bluetooth pads), so any press restarts the timer, and so does waking the device. Analog-stick movement alone does not count as activity. The setting is the file <code>ROMS:/galla/autosleep</code> (seconds; missing, <code>0</code> or under 10 means Never) and takes effect at once or within about 10 seconds. It works even when the power button is set to Off. If an update is running the sleep is skipped and the timer starts over; the timer also waits while the scraper or a core install is running (a power tap still sleeps then). The launcher's own <strong>Screen timeout</strong> is separate: it only blanks the screen and does not suspend.</p>
+<p>What happens on a tap, run by <code>galla-power</code> (watches the key, started by <code>/etc/inittab</code>) and <code>/usr/bin/galla-suspend</code>:</p>
+<ol>
+<li><strong>pre:</strong> the running emulator (RetroArch) or the launcher is frozen with SIGSTOP, the card is synced and the backlight goes off. Nothing is saved or closed, so nothing can be lost or half-loaded. No sleep starts while an update is installing.</li>
+<li><strong>deep:</strong> <code>mem</code> is written to <code>/sys/power/state</code> (suspend-to-RAM, <code>deep</code> mode if the kernel offers it). The kernel freezes everything, the hardware watchdog is paused around it, and the call returns when the device wakes.</li>
+<li><strong>post:</strong> backlight and CPU governors are restored, the frozen process continues, the launcher is told it was woken (so its screen timeout restarts), and Wi-Fi is asked to rejoin.</li>
+</ol>
+<p>If the kernel cannot suspend (no <code>mem</code> in <code>/sys/power/state</code>, or a driver refuses), the device falls back to a <strong>soft sleep</strong>: same freeze, screen off and the CPU at <code>powersave</code>, but the SoC keeps running, so the battery drains faster than in a real suspend. The next tap runs step 3. The time spent asleep is not counted as play time in the Activity Tracker.</p>
+<p><code>ROMS:/galla/power-last.log</code> (also <code>/run/galla/power.log</code>) records the last sleep: which processes were frozen, which mode was used, how long the kernel slept, which interrupt woke it, the driver that vetoed a refused suspend, and the kernel's PM messages. If a tap only ever gives a soft sleep, that log says why.</p>
+<p>Options, all optional, in <code>/etc/galla/power.conf</code> or <code>ROMS:/galla/power.conf</code>: <code>STOP_PROCS</code> (the processes to freeze), <code>BUSY_PROCS</code> (block every sleep while they run), <code>BUSY_AUTO_PROCS</code> (block only the idle timer), <code>HOOK_TIMEOUT</code> (seconds before a stuck hook is killed, default 5); <code>*.sh</code> hooks in <code>ROMS:/galla/suspend.d/</code> and <code>ROMS:/galla/resume.d/</code> run before sleeping and after waking (for example to switch a radio off and on again).</p>
+<p>For a real suspend the board needs a kernel with <code>CONFIG_SUSPEND</code> (the build's <code>linux.fragment</code> asks for it), drivers that implement suspend/resume (display, Wi-Fi, Bluetooth, audio, storage), and a power key that is a wakeup source (<code>wakeup-source</code> on its node in the device tree). <code>galla-power</code> enables <code>power/wakeup</code> on the key's device at start. <code>galla-suspend now</code>, run from a shell, does one full cycle for testing.</p>
+</article></main></div>
+<footer class="sf"><div class="sfi"><div class="sfb"><b>GALLA<i>OS</i></b><p>Minimal Buildroot-based Linux emulation firmware for the Anbernic RG Rotate.</p></div><div class="sfl"><a href="index.html">Docs</a><a href="../index.html#download">Download</a><a href="https://github.com/GallaOS/GallaOS">GitHub</a><a href="https://discord.gg/PmQeRvpGa">Discord</a></div><p class="sfn">GallaOS does not provide games, copyrighted content or BIOS files.</p></div></footer><script src="docs.js"></script></body></html>

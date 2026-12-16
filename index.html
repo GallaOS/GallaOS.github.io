@@ -663,13 +663,14 @@
     <div id="bd"></div>
     <aside id="dr" aria-hidden="true">
       <div class="dh"><b>GALLA<i>OS</i></b><button id="mc" aria-label="Close menu">✕</button></div>
-      <a href="#features">Features</a><a href="#download">Download</a><a href="#community">Community</a><a href="#credits">Credits</a><a href="docs/index.html">Documentation</a><a href="#" id="th">Toggle theme</a>
+      <a href="#features">Features</a><a href="#systems">Systems</a><a href="#architecture">How it works</a><a href="#projects">Project components</a><a href="#download">Download</a><a href="#changelog">Changelog</a><a href="#community">Community</a><a href="#credits">Credits</a><a href="docs/index.html">Documentation</a><a href="#" id="th">Toggle theme</a>
     </aside>
     <main>
       <section class="hero">
         <h1>GallaOS</h1>
         <img class="hero-device" src="assets/device.png" alt="GallaOS running on a retro handheld" width="772" height="388"/>
-        <p class="tag">A minimal, customisable Linux emulation system for the Anbernic RG Rotate.</p>
+        <p class="tag">A community-built, Buildroot-based Linux emulation firmware for the Anbernic RG Rotate — designed around a fast pixel-art frontend, flexible emulation, and an SD-card workflow you can customise.</p>
+        <p class="rv">Linux-based · Buildroot · RetroArch + Gallium · Controller-first · Open source</p>
         <a class="btn p" href="#download">Download</a><a class="btn" href="docs/index.html">Read the docs</a>
       </section>
       <h2 id="features" class="rv"><span>#</span>Built for the RG Rotate</h2>
@@ -682,12 +683,82 @@
         <div class="card rv"><h3>Safe updates</h3><p>Check GitHub releases from the device or apply an update archive from the ROMS partition. Your games and saves are kept separate from the OS.</p></div>
         <div class="card rv"><h3>Open and hackable</h3><p>Build locally with the included Buildroot workflow, customise configuration files and explore the separate launcher, shader and app repositories.</p></div>
       </div>
+      <h2 id="systems" class="rv"><span>#</span>Emulation and supported systems</h2>
+      <p class="rv">GallaOS ships with a broad libretro-based emulation library. The project documentation lists support for 25 system families, spanning classic 8-bit and 16-bit consoles through optical-disc systems and selected arcade platforms. Actual performance and compatibility vary by core and game.</p>
+      <div class="grid">
+        <div class="card rv"><h3>Nintendo platforms</h3><p>NES and Famicom Disk System, Super Nintendo, Nintendo 64, Game Boy, Game Boy Color, Game Boy Advance, and Neo Geo Pocket / Color.</p></div>
+        <div class="card rv"><h3>Sega platforms</h3><p>Master System, Mega Drive / Genesis, Game Gear, SG-1000, Sega CD, Saturn, Dreamcast, and selected Model 1, Model 2 and Model 3 arcade systems.</p></div>
+        <div class="card rv"><h3>Other systems</h3><p>PlayStation, Atari 2600, PC Engine / TurboGrafx-16 and CD, Neo Geo AES / MVS, WonderSwan / Color, PICO-8 (FAKE-08), and Triforce arcade titles.</p></div>
+      </div>
+      <p class="rv">The installed core list, file extensions, BIOS requirements and per-system notes are maintained in the <a href="docs/emulation.html">Emulation guide</a>. Some systems require specific BIOS files; the launcher identifies missing required files rather than silently failing.</p>
+
+      <h2 id="launcher" class="rv"><span>#</span>The Xenon experience</h2>
+      <div class="grid">
+        <div class="card rv"><h3>Game library</h3><p>Browse games across nested folders, search and sort lists, mark favourites, revisit history, and track play counts. Artwork and covers can be managed alongside your ROM collection.</p></div>
+        <div class="card rv"><h3>Per-game controls</h3><p>Open game and folder options to choose a core, adjust game-specific settings, manage artwork and customise how your library is organised.</p></div>
+        <div class="card rv"><h3>Controller-friendly UI</h3><p>Xenon is an SDL2 frontend designed for gamepad navigation, with an integrated on-screen keyboard used for text fields such as renaming and Wi-Fi passwords.</p></div>
+        <div class="card rv"><h3>Applications</h3><p>Extend the launcher with apps stored on the ROMS partition. The companion Argon repository includes Galla Xplorer, a controller-operated file manager for the boot and ROMS partitions.</p></div>
+      </div>
+
+      <h2 id="architecture" class="rv"><span>#</span>How GallaOS works</h2>
+      <p class="rv">GallaOS is built with Buildroot for the Anbernic RG Rotate's Unisoc UMS512 / T618 platform. It uses the community RG Rotate Linux kernel work, an embedded Linux initramfs, a dedicated system image, and a writable SD-card data partition for games and user content.</p>
+      <div class="grid">
+        <div class="card rv"><h3>Boot and system</h3><p>The kernel boots the OS initramfs from the SD card. The GALLA boot partition contains the kernel image, device tree and boot configuration; the GALLASYS partition stores the SquashFS operating-system image.</p></div>
+        <div class="card rv"><h3>ROMS partition</h3><p>On first boot, GallaOS creates a FAT32 ROMS partition in available SD-card space. It stores games, BIOS files, saves, save states, covers, apps, shaders, configuration and optional cores.</p></div>
+        <div class="card rv"><h3>Core offloading</h3><p>Large runtime components, including libretro cores and RetroArch runtime/configuration files, are kept outside the kernel image on ROMS. This keeps the boot image smaller and makes core storage manageable.</p></div>
+      </div>
+      <h3 class="rv">SD-card layout</h3>
+      <table class="rv"><thead><tr><th>Partition</th><th>Purpose</th><th>Notes</th></tr></thead><tbody>
+        <tr><td><code>p1</code> — uboot</td><td>Raw bootloader slot</td><td>16 MiB; must contain a compatible U-Boot image.</td></tr>
+        <tr><td><code>p2</code> — GALLA</td><td>FAT32 boot partition</td><td>256 MiB; contains <code>/Image</code>, the RG Rotate DTB and extlinux configuration. Must remain partition 2.</td></tr>
+        <tr><td>GALLASYS</td><td>System image</td><td>Stores the SquashFS root filesystem used by the OS.</td></tr>
+        <tr><td>ROMS</td><td>User data</td><td>Created in available space on first boot; holds games and persistent user data.</td></tr>
+      </tbody></table>
+      <blockquote class="rv">Boot warning: the stock SPL does not boot from SD. A compatible custom SPL on the device's eMMC is required unless one is already installed and configured for SD boot. U-Boot scans <code>mmc 1:2</code>, so the GALLA partition must stay at partition 2. An empty U-Boot partition can prevent booting. Read the <a href="docs/getting-started.html">boot and installation guide</a> before flashing.</blockquote>
+
+      <h2 id="features-detail" class="rv"><span>#</span>Features in detail</h2>
+      <div class="grid">
+        <div class="card rv"><h3>RetroArch and Gallium</h3><p>RetroArch provides the standard libretro runtime and features such as save states, overlays, cheats and netplay where supported. Gallium is a lightweight SDL2 libretro loader for compatible software-rendered cores, with a GLES2 renderer and SDL fallback.</p></div>
+        <div class="card rv"><h3>Shader library</h3><p>Built-in Off, LCD-grid, DMG-style and LCD effects are available. Add compatible GLSL shader files to <code>ROMS:/galla/shaders/</code> and the launcher discovers them automatically.</p></div>
+        <div class="card rv"><h3>Core installer</h3><p>Install alternative compatible cores over Wi-Fi or from the SD card, select a default core per system, and configure core-specific options from the launcher.</p></div>
+        <div class="card rv"><h3>Connectivity</h3><p>Configure Wi-Fi and Bluetooth from the device. GallaOS also provides an SSH server for remote administration and file transfer; set the root password on the device before connecting.</p></div>
+        <div class="card rv"><h3>Power and display</h3><p>Configure brightness, volume, screen timeout, timezone, clock format and battery display. The power button can suspend the device and resume a running game.</p></div>
+        <div class="card rv"><h3>Performance information</h3><p>Enable FPS, frame count, memory and core-status indicators through the overlay configuration. Gallium also provides a lightweight in-game performance HUD.</p></div>
+      </div>
+
+      <h2 id="storage" class="rv"><span>#</span>Games, BIOS and saves</h2>
+      <p class="rv">GallaOS uses a flexible, drop-in ROM layout: place games anywhere under <code>ROMS:/roms/</code>, including nested folders. The launcher discovers supported content without requiring a rigid folder tree. Artwork can mirror the ROM folder structure under <code>ROMS:/artwork/</code>; BIOS files belong under <code>ROMS:/bios/</code>.</p>
+      <div class="grid">
+        <div class="card rv"><h3>Games</h3><p>Keep your own legally obtained game files on the ROMS partition. File extensions and folder-name rules vary by system; check the emulation reference before organising disc images or arcade sets.</p></div>
+        <div class="card rv"><h3>BIOS files</h3><p>Some systems require firmware or BIOS files. The launcher reports the expected file names. GallaOS does not include copyrighted BIOS files or commercial game content.</p></div>
+        <div class="card rv"><h3>Persistent data</h3><p>Saves, save states, covers, installed cores, core options and launcher settings live on the writable ROMS partition and are kept separate from the operating-system update image.</p></div>
+      </div>
+      <p class="rv">See <a href="docs/roms-and-launcher.html">ROMs and launcher</a>, <a href="docs/emulation.html">emulation and BIOS</a>, and <a href="docs/customization-and-connectivity.html">customisation and connectivity</a> for exact paths and configuration details.</p>
+
+      <h2 id="updates" class="rv"><span>#</span>Updates and recovery</h2>
+      <p class="rv">GallaOS publishes release artifacts including the kernel image, device-tree blob, SquashFS root filesystem, SD-card image, update archive and checksums. The device can check GitHub releases over Wi-Fi from <strong>Configuration → Check for updates</strong>, or you can place an <code>update.tar</code> file in <code>ROMS:/update/</code> and reboot.</p>
+      <p class="rv">The updater validates the archive contents and checksums, checks available space and battery conditions, then updates the boot files and system image. It does not rewrite U-Boot, the SPL or the ROMS partition. Do not power off while the system image is being applied. Read <a href="docs/updates.html">the update guide</a> before updating manually.</p>
+
+      <h2 id="projects" class="rv"><span>#</span>Five repositories, one platform</h2>
+      <p class="rv">GallaOS is split into focused repositories so the operating system, frontend, emulator loader, shader collection and bundled applications can be developed independently.</p>
+      <div class="grid">
+        <div class="card rv"><h3>GallaOS — system</h3><p>Buildroot external tree, board configuration, Linux image integration, packages, boot scripts, SD-card and update tooling.</p><a href="https://github.com/GallaOS/GallaOS">View repository →</a></div>
+        <div class="card rv"><h3>Xenon — frontend</h3><p>SDL2 pixel-art launcher, game library UI, controller navigation, on-screen keyboard, icons and frontend tests.</p><a href="https://github.com/GallaOS/GallaOS-Xenon">View repository →</a></div>
+        <div class="card rv"><h3>Gallium — core loader</h3><p>Lightweight SDL2 libretro loader with video, audio, evdev input, SRAM persistence, core options, shaders and performance HUD. Hardware-rendered cores can hand off to RetroArch.</p><a href="https://github.com/GallaOS/GallaOS-Gallium">View repository →</a></div>
+        <div class="card rv"><h3>Radon — shaders</h3><p>Built-in GLSL ES shader collection shared by RetroArch and Gallium, with support for user-added shader files on the SD card.</p><a href="https://github.com/GallaOS/GallaOS-Radon">View repository →</a></div>
+        <div class="card rv"><h3>Argon — applications</h3><p>Optional launcher applications, including Galla Xplorer, a gamepad-operated file manager with archive browsing and extraction.</p><a href="https://github.com/GallaOS/GallaOS-Argon">View repository →</a></div>
+      </div>
+
       <h2 id="download" class="rv"><span>#</span>Download</h2>
       <p class="rv">GallaOS currently targets the <strong>Anbernic RG Rotate</strong> (Unisoc UMS512 / T618). Do not flash these images to other handhelds. Read the boot requirements and installation guide before writing an SD card.</p>
       <div class="grid dev rv">
         <div class="card"><div class="im"><img src="assets/device.png" alt="Anbernic RG Rotate" loading="lazy"/></div><h3>Anbernic RG Rotate</h3><p>Unisoc UMS512 / T618 · <code>ums512-rg-rotate.dtb</code></p><a class="btn p" href="https://github.com/GallaOS/GallaOS/releases/latest">Latest releases</a><a class="btn" href="docs/getting-started.html">Install guide</a></div>
       </div>
       <blockquote class="rv">Important: booting from SD requires a compatible custom SPL on the device's eMMC and a correctly populated U-Boot partition on the card. The GALLA boot partition must remain partition 2. Review the <a href="docs/getting-started.html">full boot guide</a> before proceeding.</blockquote>
+      <h2 id="changelog" class="rv"><span>#</span>Development and changelog</h2>
+      <p class="rv">Follow development across the five GallaOS repositories. The website's automated changelog workflow collects new commits from the system, Gallium, Radon, Argon and Xenon repositories and publishes linked commit entries on the <a href="docs/changelog.html">changelog page</a>.</p>
+      <div class="grid rv"><div class="card"><h3>Latest source changes</h3><p>Browse the combined project history, or inspect the commit history of each component repository.</p><a href="docs/changelog.html">Open changelog →</a></div><div class="card"><h3>Contribute</h3><p>Bug reports, testing, documentation improvements and code contributions help make GallaOS better for RG Rotate owners.</p><a href="https://github.com/GallaOS">Explore GallaOS on GitHub →</a></div></div>
+
       <h2 id="community" class="rv"><span>#</span>Community</h2>
       <p class="rv">GallaOS is community driven. Join the discussion, share feedback and help improve support for the RG Rotate.</p>
       <a class="btn p" href="https://discord.gg/PmQeRvpGa">Join the Discord</a>

@@ -702,7 +702,7 @@
           </p>
         </div>
         <div class="card rv">
-          <h3>26 systems</h3>
+          <h3>27 systems</h3>
           <p>
             NES, SNES, Genesis, Game Boy and GBA, Atari, Neo Geo, PC Engine,
             WonderSwan, PlayStation, PICO-8 and arcade through Capcom CPS,
@@ -731,9 +731,9 @@
           </p>
         </div>
         <div class="card rv">
-          <h3>Two devices</h3>
+          <h3>Three devices</h3>
           <p>
-            Anbernic RG35XX H and TrimUI Smart Pro, each with its own
+            Anbernic RG34XX-SP, RG35XX H and TrimUI Smart Pro, each with its own
             image.
           </p>
         </div>
@@ -762,6 +762,13 @@
             <th>SoC</th>
             <th>Knulli boot source</th>
             <th>Input</th>
+          </tr>
+          <tr>
+            <td><a href="docs/rg34xxsp.html">Anbernic RG34XX-SP</a></td>
+            <td><code>anbernic-rg34xx-sp</code></td>
+            <td>Allwinner H700</td>
+            <td><code>h700 / rg34xx-sp</code></td>
+            <td>evdev gamepad + lid switch</td>
           </tr>
           <tr>
             <td><a href="docs/rg35xxh.html">Anbernic RG35XX H</a></td>
@@ -835,6 +842,15 @@
     <script>
       const D = [
         [
+          "Anbernic RG34XX-SP",
+          "rg34xxsp",
+          "clamshell",
+          "#e2b52e",
+          "Allwinner H700",
+          "720x480",
+          "Cortex-A53",
+        ],
+        [
           "Anbernic RG35XX H",
           "rg35xxh",
           "hori",
@@ -887,14 +903,17 @@
       };
       const B = (s) => s.replace(/\s/g, "");
       const DOC = {
+        rg34xxsp: "docs/rg34xxsp.html",
         rg35xxh: "docs/rg35xxh.html",
         tsp: "docs/trimui-smart-pro.html",
       };
       const TGT = {
+        rg34xxsp: "anbernic-rg34xx-sp",
         rg35xxh: "anbernic-rg35xx-h",
         tsp: "trimui-smart-pro",
       };
       const IMG = {
+        rg34xxsp: "assets/rg34xxsp.png",
         rg35xxh: "assets/rg35xxh.png",
         tsp: "assets/trimui-smart-pro.png",
       };

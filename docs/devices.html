@@ -36,6 +36,7 @@
         <a href="devices.html" class="on" aria-current="page">Supported devices</a>
         <a href="sd-card-layout.html">SD card layout</a>
         <h4>Devices</h4>
+        <a href="rg34xxsp.html">Anbernic RG34XX-SP</a>
         <a href="rg35xxh.html">Anbernic RG35XX H</a>
         <a href="trimui-smart-pro.html">TrimUI Smart Pro</a>
         <h4>Using RG OS</h4>
@@ -61,15 +62,16 @@
         <article>
           <h1 id="supported-devices">Supported devices</h1>
           <p class="lead">
-            RG OS supports two handhelds. Both boot with the vendor
+            RG OS currently lists three supported handheld targets. Each boots with the vendor
             kernel, bootloader and device tree taken from the matching
             <a href="https://knulli.org">Knulli</a> release; RG OS replaces the
             userland with its own.
           </p>
-          <div class="tw"><table><thead><tr><th>Device</th><th>SoC</th><th>Screen</th><th>Knulli boot source</th><th>Build id</th></tr></thead><tbody><tr><td><a href="rg35xxh.html">Anbernic RG35XX H</a></td><td>Allwinner H700 (Cortex-A53)</td><td>3.5 in, 640x480</td><td><code>h700 / rg35xx-h</code></td><td><code>anbernic-rg35xx-h</code></td></tr><tr><td><a href="trimui-smart-pro.html">TrimUI Smart Pro</a></td><td>Allwinner A133 (TG5040)</td><td>Portrait panel, drawn rotated 90&deg;</td><td><code>a133 / trimui-smart-pro</code></td><td><code>trimui-smart-pro</code></td></tr></tbody></table></div>
+          <div class="tw"><table><thead><tr><th>Device</th><th>SoC</th><th>Screen</th><th>Knulli boot source</th><th>Build id</th></tr></thead><tbody><tr><td><a href="rg34xxsp.html">Anbernic RG34XX-SP</a></td><td>Allwinner H700 (Cortex-A53)</td><td>3.4 in, 720x480</td><td><code>h700 / rg34xx-sp</code></td><td><code>anbernic-rg34xx-sp</code></td></tr><tr><td><a href="rg35xxh.html">Anbernic RG35XX H</a></td><td>Allwinner H700 (Cortex-A53)</td><td>3.5 in, 640x480</td><td><code>h700 / rg35xx-h</code></td><td><code>anbernic-rg35xx-h</code></td></tr><tr><td><a href="trimui-smart-pro.html">TrimUI Smart Pro</a></td><td>Allwinner A133 (TG5040)</td><td>Portrait panel, drawn rotated 90&deg;</td><td><code>a133 / trimui-smart-pro</code></td><td><code>trimui-smart-pro</code></td></tr></tbody></table></div>
           <h2 id="validation">Validation status</h2>
           <ul>
-            <li><strong>TrimUI Smart Pro</strong> is the default and best-tested target. Input comes from two serial pad controllers.</li>
+            <li><strong>TrimUI Smart Pro</strong> is the default target. Input comes from two serial pad controllers.</li>
+            <li><strong>Anbernic RG34XX-SP</strong> is an initial integration on the Knulli H700 kernel. It has not been boot-tested on a physical unit yet.</li>
             <li><strong>Anbernic RG35XX H</strong> is an initial integration on the Knulli H700 kernel. It has not been boot-tested on a physical unit yet.</li>
           </ul>
           <blockquote>
@@ -78,7 +80,7 @@
             need to keep.
           </blockquote>
           <h2 id="features">What works on each device</h2>
-          <div class="tw"><table><thead><tr><th></th><th>RG35XX H</th><th>Smart Pro</th></tr></thead><tbody><tr><td>Launcher and 26 systems</td><td>Yes</td><td>Yes</td></tr><tr><td>Input</td><td>evdev gamepad</td><td>Serial pad MCUs</td></tr><tr><td>Analog sticks</td><td>Via evdev</td><td>Both sticks</td></tr><tr><td>Battery indicator</td><td>If the board reports one</td><td>If the board reports one</td></tr><tr><td>Power-button sleep</td><td>If the kernel supports suspend</td><td>If the kernel supports suspend</td></tr></tbody></table></div>
+          <div class="tw"><table><thead><tr><th></th><th>RG34XX-SP</th><th>RG35XX H</th><th>Smart Pro</th></tr></thead><tbody><tr><td>Launcher and 27 systems</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Input</td><td>evdev gamepad</td><td>evdev gamepad</td><td>Serial pad MCUs</td></tr><tr><td>Analog sticks</td><td>Via evdev</td><td>Via evdev</td><td>Both sticks</td></tr><tr><td>Battery indicator</td><td>If the board reports one</td><td>If the board reports one</td><td>If the board reports one</td></tr><tr><td>Power-button sleep</td><td>If the kernel supports suspend</td><td>If the kernel supports suspend</td><td>If the kernel supports suspend</td></tr></tbody></table></div>
           <p>
             Wi-Fi, Bluetooth, HDMI output and the second microSD slot of the
             RG35XX H are only available to the extent the Knulli kernel and
@@ -86,13 +88,13 @@
           </p>
           <h2 id="not-supported">Not supported</h2>
           <p>
-            Other handhelds are not supported, including the RG34XXSP, RG35XX
-            SP, RG Rotate and MiniLoong Pocket 1 that earlier RG OS releases
-            targeted. Do not flash a RG OS image meant for one device to
-            another.
+            Other handhelds are not currently supported. TrimUI Brick and
+            TrimUI Smart Pro S are not included as supported devices yet.
+            Do not flash a RG OS image meant for one device to another.
           </p>
           <h2 id="device-pages">Device pages</h2>
           <ul>
+            <li><a href="rg34xxsp.html">Anbernic RG34XX-SP</a></li>
             <li><a href="rg35xxh.html">Anbernic RG35XX H</a></li>
             <li><a href="trimui-smart-pro.html">TrimUI Smart Pro</a></li>
           </ul>

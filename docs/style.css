@@ -765,3 +765,17 @@ a.card p {
   border-color: var(--ac);
   background: color-mix(in srgb, var(--ac) 10%, transparent);
 }
+
+
+/* Repository label on generated changelog entries */
+.repo-tag {
+  flex: 0 0 auto;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--mut, var(--tx));
+  font-size: 0.68rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}

@@ -82,6 +82,12 @@ core installation, and per-core configuration.</p>
   <td><code>galla-core-flycast</code></td>
 </tr>
 <tr>
+  <td>Sony PSP</td>
+  <td><code>.iso</code> <code>.cso</code> <code>.pbp</code> <code>.chd</code> <code>.elf</code></td>
+  <td><code>ppsspp_libretro.so</code></td>
+  <td><code>galla-core-ppsspp</code></td>
+</tr>
+<tr>
   <td>Neo Geo AES / MVS</td>
   <td><code>.neo</code></td>
   <td><code>geolith_libretro.so</code></td>
@@ -137,6 +143,7 @@ To add a system: copy a <code>galla-core-*</code> directory, source its <code>Co
 <p>The Core choice in the options menu lists every core named in <code>cores.conf</code>, whatever the system.
 Core source revisions are pinned in each <code>galla-core-*.mk</code>; bump the revision there to update a core. Yabause is software-rendered and Saturn performance varies substantially by game and device. PICO-8 cartridges go in <code>ROMS:/roms/pico8/</code> (or any folder named <code>pico8</code>); FAKE-08 supports <code>.p8</code> and cartridge <code>.png</code> files. FAKE-08 is a compatibility implementation, not the official PICO-8 runtime.
 Nintendo 64 uses Mupen64Plus-Next (GLideN64, GLES3 build, aarch64 dynarec); performance varies by game. The pad has no analog sticks, so for N64 cores the D-pad also drives the left stick; the C buttons default to the right stick and can be remapped in RetroArch's Quick Menu &gt; Controls. Core options are written once to <code>ROMS:/galla/n64-core-options.cfg</code> (edit from a PC; delete to restore the defaults). ParaLLEl N64 is offered in the Core Installer as an alternative; it must be a GLES (or GL-free) aarch64 build to load.
+Sony PSP uses PPSSPP (upstream release, built with CMake <code>LIBRETRO=ON</code>, OpenGL ES renderer, arm64 JIT, no Vulkan). Put games in <code>ROMS:/roms/psp/</code> (or any folder named <code>psp</code>); <code>.iso</code>, <code>.cso</code>, <code>.pbp</code>, <code>.chd</code> and <code>.elf</code> are accepted. No BIOS is needed: PPSSPP's asset folder is copied to <code>ROMS:/bios/PPSSPP</code> on first launch. As on N64 and Dreamcast the D-pad also drives the analog stick, and RetroArch is pinned to the two fast cores. Core options (native 480x272, JIT, auto frameskip) are written once to <code>ROMS:/galla/psp-core-options.cfg</code> (edit from a PC; delete to restore the defaults). Lighter titles run well; heavy 3D games may need frameskip.
 Sega Dreamcast uses Flycast (upstream release, built with CMake <code>LIBRETRO=ON</code>, GLES 3 renderer, arm64 dynarec, no Vulkan). Put games in <code>ROMS:/roms/dreamcast/</code> (or any folder named <code>dreamcast</code>); <code>.gdi</code> and <code>.cdi</code> are recognised anywhere, while <code>.chd</code> / <code>.cue</code> need the folder because other CD systems share them. The <code>.bin</code> / <code>.raw</code> tracks next to a <code>.gdi</code> are hidden. As on N64 the D-pad also drives the left stick. Core options (640x480, threaded rendering, automatic frame skip, audio DSP off) are written once to <code>ROMS:/galla/dreamcast-core-options.cfg</code>. Naomi / Atomiswave arcade sets are not set up as a system.
 Neo Geo uses Geolith, which loads <code>.neo</code> files (one file per game, converted from MAME sets with the tools in the Geolith project), not MAME <code>.zip</code> sets; put them in <code>ROMS:/roms/neogeo/</code> (<code>.neo</code> is recognised anywhere). It needs <code>neogeo.zip</code> in <code>ROMS:/bios/</code>. Core options (MVS hardware) are written once to <code>ROMS:/galla/neogeo-core-options.cfg</code>; set <code>geolith_system_type</code> to <code>aes</code> or <code>uni</code> from a PC. Neo Geo CD discs (<code>.cue</code> / <code>.chd</code>) work if you set the Geolith core on them in the options menu and add <code>neocd.zip</code> / <code>neocdz.zip</code> to <code>bios</code>. FinalBurn Neo is offered in the Core Installer for <code>.zip</code> sets.</p>
 <h3>Sega / Nintendo Triforce (Dolphin core)</h3>
